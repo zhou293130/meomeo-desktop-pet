@@ -1,0 +1,2051 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f76587'/%3E%3Ccircle cx='16' cy='19' r='7' fill='white'/%3E%3Ccircle cx='10' cy='10' r='3' fill='white'/%3E%3Ccircle cx='22' cy='10' r='3' fill='white'/%3E%3C/svg%3E">
+    <title>MeoMeo桌宠</title>
+    <style>
+        :root {
+            --bg: #f4f2ec;
+            --surface: #fffefa;
+            --surface-soft: #f8f7f2;
+            --text: #1e2926;
+            --muted: #66736f;
+            --border: #d9dfda;
+            --primary: #167b67;
+            --primary-hover: #106454;
+            --primary-soft: #e6f3ef;
+            --accent: #d97738;
+            --danger: #b63a35;
+            --danger-soft: #fff0ee;
+            --success: #247a52;
+            --focus: #0b6fb8;
+            --shadow: 0 14px 38px rgba(39, 51, 47, .09);
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            color: var(--text);
+            background: var(--bg);
+            font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        button, input, select, textarea { font: inherit; }
+        button, select, summary, label[for] { cursor: pointer; }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        summary:focus-visible,
+        a:focus-visible {
+            outline: 3px solid rgba(11, 111, 184, .42);
+            outline-offset: 2px;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 68px;
+            padding: 12px clamp(18px, 4vw, 52px);
+            background: rgba(255, 254, 250, .96);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 auto;
+            color: white;
+            background: var(--primary);
+            border-radius: 12px;
+        }
+        .brand-mark svg { width: 24px; height: 24px; }
+        .brand-name { font-size: 18px; font-weight: 760; letter-spacing: .01em; }
+        .brand-sub { color: var(--muted); font-size: 12px; }
+        .top-actions { display: flex; align-items: center; gap: 10px; }
+        .mode-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            min-height: 38px;
+            padding: 3px;
+            background: #fff0f4;
+            border: 1px solid #f4d7df;
+            border-radius: 11px;
+        }
+        .mode-switch-button {
+            min-height: 30px;
+            padding: 0 10px;
+            color: #7f5965;
+            background: transparent;
+            border: 0;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 760;
+            white-space: nowrap;
+        }
+        .mode-switch-button:hover { color: var(--primary-hover); background: rgba(255,255,255,.68); }
+        .mode-switch-button.active { color: white; background: var(--primary); }
+        .mode-badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 34px;
+            padding: 0 12px;
+            color: var(--primary);
+            background: var(--primary-soft);
+            border: 1px solid #c8e5dc;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .ghost-button {
+            min-height: 40px;
+            padding: 0 14px;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .ghost-button:hover { background: var(--surface-soft); }
+
+        .shell { width: min(1180px, calc(100% - 32px)); margin: 28px auto 52px; }
+        .welcome-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+        .welcome-actions .primary-button { width: auto; min-height: 40px; padding: 0 17px; }
+        .welcome-actions .field-help { margin: 0; }
+        .hero { margin: 0 0 24px; }
+        .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; }
+        .hero p { max-width: 68ch; margin: 0; color: var(--muted); font-size: 15px; }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 360px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .panel-body { padding: clamp(18px, 3vw, 28px); }
+        .panel + .panel { margin-top: 18px; }
+        .settings-panel { position: sticky; top: 92px; }
+
+        .section-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+        .step-number {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 auto;
+            color: white;
+            background: var(--text);
+            border-radius: 9px;
+            font-weight: 800;
+        }
+        .section-heading h2 { margin: 1px 0 2px; font-size: 18px; line-height: 1.35; }
+        .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+
+        .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .photo-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        .photo-tile {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 154px;
+            overflow: hidden;
+            text-align: center;
+            color: var(--muted);
+            background: var(--surface-soft);
+            border: 1.5px dashed #b8c4be;
+            border-radius: 13px;
+        }
+        .photo-tile:hover { border-color: var(--primary); background: var(--primary-soft); }
+        .photo-tile.not-used { opacity: .58; cursor: not-allowed; }
+        .photo-tile.not-used:hover { border-color: #b8c4be; background: var(--surface-soft); }
+        .photo-tile.has-image { border-style: solid; border-color: var(--border); background: #edf0ed; }
+        .photo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fffafb; }
+        .photo-copy { position: relative; z-index: 1; padding: 12px; }
+        .photo-tile.has-image .photo-copy {
+            align-self: end;
+            width: 100%;
+            padding: 20px 8px 8px;
+            color: white;
+            background: linear-gradient(transparent, rgba(18, 25, 23, .76));
+        }
+        .photo-title { display: block; font-weight: 750; color: var(--text); }
+        .photo-tile.has-image .photo-title { color: white; }
+        .photo-hint { display: block; margin-top: 3px; font-size: 12px; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .field { min-width: 0; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { display: block; margin-bottom: 6px; font-weight: 720; }
+        .required { color: var(--danger); }
+        .field-help { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+
+        input, select, textarea {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            color: var(--text);
+            background: white;
+            border: 1px solid #bbc7c1;
+            border-radius: 10px;
+        }
+        textarea { min-height: 92px; resize: vertical; }
+        input:hover, select:hover, textarea:hover { border-color: #8fa29a; }
+        input:disabled, select:disabled { color: #8a938f; background: #eceeea; cursor: not-allowed; }
+
+        details.advanced { margin-top: 16px; border-top: 1px solid var(--border); }
+        details.advanced summary {
+            min-height: 46px;
+            padding: 13px 0 0;
+            color: var(--primary);
+            font-weight: 720;
+        }
+        .advanced-content { padding: 8px 0 2px; }
+
+        .key-row { position: relative; }
+        .key-row input { padding-right: 66px; }
+        .key-toggle {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            min-width: 54px;
+            min-height: 36px;
+            color: var(--primary);
+            background: transparent;
+            border: 0;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .key-toggle:hover { background: var(--primary-soft); }
+
+        .billing-note {
+            margin: 14px 0;
+            padding: 12px 13px;
+            color: #485550;
+            background: var(--surface-soft);
+            border-left: 3px solid var(--accent);
+            border-radius: 4px 10px 10px 4px;
+            font-size: 12px;
+        }
+        .billing-note a { color: var(--primary); font-weight: 700; }
+
+        .primary-button {
+            width: 100%;
+            min-height: 50px;
+            padding: 11px 18px;
+            color: white;
+            background: var(--primary);
+            border: 0;
+            border-radius: 11px;
+            font-weight: 800;
+        }
+        .primary-button:hover { background: var(--primary-hover); }
+        .primary-button:disabled { color: #dfe7e3; background: #788b84; cursor: wait; }
+        .secondary-button {
+            min-height: 44px;
+            padding: 10px 16px;
+            color: var(--primary);
+            background: white;
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            font-weight: 750;
+        }
+        .secondary-button:hover { background: var(--primary-soft); }
+
+        .status {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+        .status.show { display: block; }
+        .status.info { color: #30584e; background: var(--primary-soft); }
+        .status.error { color: var(--danger); background: var(--danger-soft); }
+        .status.success { color: var(--success); background: #eaf6ef; }
+
+        .result-wrap { display: none; }
+        .result-wrap.show { display: block; }
+        .result-layout { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(240px, .9fr); gap: 22px; }
+        .video-frame {
+            display: grid;
+            place-items: center;
+            min-height: 300px;
+            overflow: hidden;
+            background: #e8ebe8;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+        video { display: block; width: 100%; max-height: 440px; background: #fff; }
+        .result-actions h3 { margin: 2px 0 6px; font-size: 20px; }
+        .result-actions p { margin: 0 0 16px; color: var(--muted); }
+        .result-actions .field { margin-bottom: 14px; }
+        .download-link { display: none; margin-top: 10px; color: var(--primary); font-weight: 700; }
+
+        .mascot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .mascot-save-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+
+        .footer-note { margin-top: 18px; color: var(--muted); text-align: center; font-size: 12px; }
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .workflow { grid-template-columns: 1fr; }
+            .settings-panel { position: static; }
+            .result-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 620px) {
+            .mode-badge { display: none; }
+            .shell { width: min(100% - 20px, 1180px); margin-top: 18px; }
+            .photo-grid { grid-template-columns: 1fr; }
+            .photo-tile { min-height: 132px; }
+            .form-grid, .mascot-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .topbar { padding-inline: 12px; }
+            .brand-sub { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+        }
+    </style>
+    <style id="meomeo-cute-theme">
+        :root {
+            --bg: #fff7f9;
+            --surface: #ffffff;
+            --surface-soft: #fff0f4;
+            --surface-peach: #fff4ef;
+            --text: #493b3e;
+            --muted: #75686b;
+            --border: #efd2da;
+            --border-strong: #eab7c4;
+            --primary: #f76587;
+            --primary-hover: #e84d72;
+            --primary-soft: #ffe4eb;
+            --accent: #f39a73;
+            --danger: #b83d58;
+            --danger-soft: #fff0f3;
+            --success: #258363;
+            --success-soft: #e8f6f0;
+            --focus: #c93662;
+            --cocoa: #6c4c45;
+            --radius: 18px;
+        }
+
+        body { color: var(--text); background: var(--bg); line-height: 1.5; }
+        button:focus-visible, input:focus-visible, select:focus-visible,
+        textarea:focus-visible, summary:focus-visible, a:focus-visible {
+            outline-color: rgba(201, 54, 98, .32);
+        }
+        .topbar {
+            min-height: 62px;
+            padding: 9px clamp(16px, 4vw, 48px);
+            background: rgba(255, 255, 255, .97);
+            border-bottom-color: #f1dbe1;
+        }
+        .brand { gap: 11px; }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            border-radius: 14px;
+            transform: rotate(-3deg);
+        }
+        .brand-mark svg { width: 25px; height: 25px; }
+        .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+        .mode-badge {
+            color: #a4385a;
+            background: var(--primary-soft);
+            border: 0;
+            font-weight: 750;
+        }
+        .ghost-button { min-height: 38px; padding-inline: 13px; background: #fff; border-color: var(--border); }
+        .ghost-button:hover { color: var(--primary-hover); background: var(--surface-soft); }
+
+        .shell { width: min(1180px, calc(100% - 30px)); margin: 16px auto 28px; }
+        .welcome {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 126px;
+            margin-bottom: 16px;
+            padding: 20px 220px 20px 28px;
+            overflow: hidden;
+            background: var(--surface-soft);
+            border-radius: var(--radius);
+        }
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            right: 72px;
+            top: -86px;
+            background: #ffd5df;
+            border-radius: 50%;
+        }
+        .welcome-copy { position: relative; z-index: 2; }
+        .welcome-kicker { margin: 0 0 3px; color: var(--primary-hover); font-size: 13px; font-weight: 800; }
+        .welcome h1 { margin: 0; font-size: 27px; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+        .welcome p { max-width: 64ch; margin: 6px 0 0; color: var(--muted); }
+        .quick-path { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+        .quick-path span {
+            display: inline-flex;
+            align-items: center;
+            min-height: 26px;
+            padding: 0 9px;
+            color: #7b4f59;
+            background: rgba(255,255,255,.82);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .welcome-mascots {
+            position: absolute;
+            z-index: 1;
+            right: 22px;
+            bottom: -22px;
+            width: 204px;
+            height: 142px;
+            object-fit: contain;
+            object-position: center bottom;
+            pointer-events: none;
+        }
+
+        .studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 16px; align-items: start; }
+        .workspace-panel, .settings-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: none;
+        }
+        .workspace-panel { min-height: 548px; padding: 22px; }
+        .creation-stack {
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 16px 42px rgba(111, 70, 81, .08);
+        }
+        .creation-stack > .panel { margin: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+        .creation-stack > .panel + .panel { border-top: 1px solid #f3dfe4; }
+        .creation-stack > .result-view { border-top: 0; }
+        .creation-stack .panel-body { padding: 22px; }
+        .settings-panel { position: sticky; top: 78px; padding: 0; }
+        .settings-panel .panel-body { padding: 22px; }
+        .creation-pane.hidden { display: none; }
+        .section-heading { gap: 11px; margin-bottom: 15px; }
+        .section-heading.compact { margin-bottom: 11px; }
+        .step-number {
+            width: 30px;
+            height: 30px;
+            color: #fff;
+            background: var(--primary);
+            border-radius: 50%;
+            font-weight: 850;
+        }
+        .section-heading h2 { font-size: 18px; line-height: 1.3; }
+        .section-heading p { font-size: 12px; }
+
+        .photo-stage { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 11px; }
+        .mini-photo-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 11px; }
+        .photo-tile {
+            min-height: 110px;
+            background: #fffbfc;
+            border-color: var(--border-strong);
+            border-radius: 14px;
+            transition: transform 180ms ease-out, border-color 180ms ease-out, background 180ms ease-out;
+        }
+        .photo-tile.primary-photo { min-height: 238px; background: var(--surface-peach); }
+        .photo-tile:hover { border-color: var(--primary); background: var(--surface-soft); transform: translateY(-1px); }
+        .photo-tile.has-image { border-color: var(--border); background: #f6edef; }
+        .photo-tile > img.photo-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fffafb; }
+        .stage-mascot { width: 158px; height: 122px; margin-bottom: 6px; object-fit: contain; pointer-events: none; }
+        .photo-tile.has-image .stage-mascot { display: none; }
+        .photo-copy { padding: 10px; }
+        .photo-tile.has-image .photo-copy {
+            padding: 28px 8px 8px;
+            background: linear-gradient(transparent, rgba(67, 45, 48, .82));
+        }
+        .upload-plus {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            margin: 0 auto 7px;
+            color: var(--primary-hover);
+            background: var(--primary-soft);
+            border-radius: 10px;
+            font-size: 21px;
+            line-height: 1;
+        }
+        .photo-tile.has-image .upload-plus { display: none; }
+        .creation-stack .photo-grid { grid-template-columns: minmax(0, 1fr) 150px 150px; gap: 11px; }
+        .creation-stack .photo-grid .photo-tile { min-height: 150px; }
+        .creation-stack .photo-grid .primary-photo { min-height: 238px; grid-row: span 1; }
+
+        .action-builder { margin-top: 18px; padding-top: 17px; border-top: 1px solid #f3dfe4; }
+        .action-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+        .pet-type-field { width: 152px; flex: 0 0 auto; }
+        .field label { font-weight: 750; }
+        .form-grid { gap: 12px; }
+        input, select, textarea { padding: 9px 11px; border-color: #dcbec6; border-radius: 10px; }
+        textarea { min-height: 86px; }
+        input:hover, select:hover, textarea:hover { border-color: #d68aa0; }
+        input:disabled, select:disabled { color: #918588; background: #f1edef; }
+        input[readonly] { color: #6f6265; background: #faf6f7; }
+
+        .action-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+        .action-chip {
+            min-height: 36px;
+            padding: 0 12px;
+            color: #73565d;
+            background: #fff;
+            border: 1px solid #edd3da;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: color 160ms ease-out, background 160ms ease-out, border-color 160ms ease-out;
+        }
+        .action-chip:hover { color: var(--primary-hover); border-color: #e99aae; background: #fff8fa; }
+        .action-chip.active { color: #fff; background: var(--primary); border-color: var(--primary); }
+        .action-select-row { display: flex; align-items: end; gap: 10px; margin-top: 10px; }
+        .action-select-row .field { width: min(250px, 100%); }
+        details.advanced { margin-top: 12px; border-top: 0; }
+        details.advanced summary, details.connection-details summary {
+            min-height: 36px;
+            padding: 8px 0;
+            color: #a13d5b;
+            font-weight: 750;
+        }
+        .advanced-content { padding: 7px 0 2px; }
+
+        .provider-ready {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: -3px 0 15px;
+            padding: 9px 11px;
+            color: #47695e;
+            background: var(--success-soft);
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .provider-ready-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; }
+        .settings-panel .field + .field { margin-top: 12px; }
+        .generation-options { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 13px; }
+        .generation-options .field { margin-top: 0 !important; }
+        .byok-settings[hidden], .hosted-settings[hidden] { display: none; }
+        .hosted-settings { min-height: 360px; }
+        .hosted-model-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 12px;
+            color: #5b4250;
+            background: #fff7f9;
+            border: 1px solid #f2dce3;
+            border-radius: 10px;
+            font-weight: 760;
+        }
+        .hosted-model-line span { color: var(--muted); font-size: 11px; font-weight: 650; }
+        .hosted-audio-note { margin: 9px 0 0; color: #64716c; font-size: 12px; line-height: 1.45; }
+        .hosted-divider { margin: 14px 0; border: 0; border-top: 1px solid #f0dfe5; }
+        .hosted-login-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+        .hosted-login-form + .hosted-login-form { margin-top: 8px; }
+        .hosted-login-form .secondary-button { min-height: 42px; padding: 8px 11px; white-space: nowrap; }
+        .hosted-account { padding: 12px; color: #51424a; background: #fff7f9; border: 1px solid #f2dce3; border-radius: 10px; }
+        .hosted-account-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+        .hosted-account-label { color: var(--muted); font-size: 12px; }
+        .hosted-balance { color: var(--primary-hover); font-size: 19px; font-weight: 850; letter-spacing: -.02em; }
+        .hosted-balance small { color: #85646f; font-size: 12px; font-weight: 700; }
+        .hosted-recharge { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 10px; }
+        .hosted-recharge .primary-button { width: auto; min-height: 42px; padding: 8px 13px; white-space: nowrap; }
+        .hosted-balance-refresh { width: 100%; margin-top: 8px; }
+        .hosted-price-note { margin: 12px 0; padding: 10px 11px; color: #73545f; background: #fff3f6; border-radius: 9px; font-size: 12px; line-height: 1.45; }
+        .hosted-status { margin-top: 10px; }
+        .key-row input { padding-right: 62px; }
+        .key-toggle { color: var(--primary-hover); font-weight: 800; }
+        .key-toggle:hover { background: var(--primary-soft); }
+        .key-links { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 8px; }
+        .key-links a { color: #9d3b58; font-size: 12px; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .key-links a + a { margin-left: 12px; padding-left: 12px; border-left: 1px solid #e8cbd3; }
+        .connection-details { margin-top: 10px; border-top: 1px solid #f3dfe4; }
+        .connection-content { padding: 2px 0 8px; }
+        .endpoint-value { display: block; padding: 8px 9px; overflow-wrap: anywhere; color: #6f6265; background: #faf6f7; border-radius: 8px; font: 12px/1.45 Consolas, monospace; }
+        .billing-note {
+            display: flex;
+            gap: 9px;
+            margin: 13px 0;
+            padding: 11px 12px;
+            color: #72554c;
+            background: var(--surface-peach);
+            border: 0;
+            border-radius: 11px;
+            font-size: 12px;
+        }
+        .billing-icon { flex: 0 0 auto; font-size: 16px; line-height: 1.25; }
+        .primary-button {
+            min-height: 52px;
+            color: #fff;
+            background: var(--primary);
+            border-radius: 12px;
+            font-weight: 850;
+            letter-spacing: .01em;
+            transition: transform 160ms ease-out, background 160ms ease-out;
+        }
+        .primary-button:hover { background: var(--primary-hover); transform: translateY(-1px); }
+        .primary-button:active { transform: translateY(0); }
+        .primary-button:disabled { color: #f8e9ee; background: #b997a1; transform: none; }
+        .secondary-button { min-height: 42px; color: var(--primary-hover); border-color: #e996ad; font-weight: 780; }
+        .secondary-button:hover { background: var(--surface-soft); }
+        .trust-copy { margin: 9px 0 0; text-align: center; color: var(--muted); font-size: 11px; }
+        .status { margin-top: 12px; padding: 11px; font-size: 12px; }
+        .status.info { color: #754255; background: var(--primary-soft); }
+        .status.success { color: var(--success); background: var(--success-soft); }
+
+        .result-view { display: none; }
+        .result-view.show { display: block; }
+        .hidden-section { display: none !important; }
+        .result-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+        .result-layout { grid-template-columns: minmax(0, 1.3fr) minmax(230px, .7fr); gap: 16px; }
+        .video-frame { min-height: 350px; background: #382e31; border-radius: 14px; }
+        .video-frame video { min-height: 350px; }
+        .result-actions { align-self: center; }
+        .result-actions h3 { font-size: 19px; }
+        .download-link { color: var(--primary-hover); font-weight: 750; }
+        .mascot-grid { gap: 10px; }
+        .footer-note { margin-top: 14px; font-size: 11px; }
+
+        @media (max-width: 900px) {
+            .shell { width: min(100% - 22px, 720px); margin-top: 14px; }
+            .welcome { padding-right: 170px; }
+            .welcome-mascots { right: 4px; width: 176px; }
+            .studio-grid { grid-template-columns: 1fr; }
+            .settings-panel { position: static; }
+            .creation-stack .photo-grid { grid-template-columns: minmax(0, 1fr) 140px 140px; }
+        }
+        @media (max-width: 620px) {
+            .welcome { padding: 18px; }
+            .welcome-mascots { display: none; }
+            .photo-stage, .result-layout { grid-template-columns: 1fr; }
+            .creation-stack .photo-grid { grid-template-columns: 1fr 1fr; }
+            .creation-stack .photo-grid .primary-photo { grid-column: 1 / -1; }
+            .mini-photo-stack { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+            .action-head { display: block; }
+            .pet-type-field { width: 100%; margin-top: 10px; }
+        }
+    </style>
+    <style id="meomeo-compact-layout">
+        /* 桌面绿色版：优先让 1160×650 首屏完整显示，减少说明和无效留白。 */
+        @media (min-width: 901px) {
+            body { overflow-y: auto; }
+            .topbar { min-height: 50px; padding: 0 18px; }
+            .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
+            .brand-name { font-size: 18px; }
+            .brand-sub { margin-left: 5px; font-size: 10px; }
+            .mode-badge, .ghost-button { min-height: 34px; padding: 0 12px; }
+            .mode-switch { min-height: 34px; }
+            .mode-switch-button { min-height: 28px; padding: 0 9px; }
+
+            .shell { width: min(100% - 24px, 1220px); margin: 7px auto 0; }
+            .welcome {
+                min-height: 58px;
+                margin-bottom: 0;
+                padding: 6px 154px 6px 18px;
+                border-radius: 14px;
+            }
+            .welcome-copy {
+                display: grid;
+                grid-template-columns: max-content minmax(0, 1fr);
+                align-items: center;
+                gap: 0 14px;
+                min-height: 46px;
+            }
+            .welcome-kicker, .quick-path { display: none; }
+            .welcome h1 { margin: 0; font-size: 22px; line-height: 1.15; white-space: nowrap; }
+            .welcome p { margin: 0; overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+            .welcome-mascots { right: 10px; bottom: -3px; width: 132px; }
+
+            .studio-grid { grid-template-columns: minmax(0, 2.25fr) minmax(300px, .9fr); gap: 10px; margin-top: 7px; align-items: start; }
+            .creation-stack, .settings-panel { border-radius: 14px; }
+            .creation-stack .panel-body { padding: 12px 16px; }
+            .settings-panel .panel-body { padding: 10px 14px; }
+            .creation-stack > .panel + .panel { margin: 0; }
+
+            .section-heading { align-items: center; gap: 8px; margin-bottom: 8px; }
+            .section-heading > div { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+            .section-heading h2 { flex: 0 0 auto; font-size: 16px; white-space: nowrap; }
+            .section-heading p { overflow: hidden; font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+            .step-number { width: 26px; height: 26px; font-size: 13px; }
+
+            .creation-stack .photo-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, .55fr) minmax(0, .55fr); gap: 8px; }
+            .creation-stack .photo-grid .photo-tile,
+            .creation-stack .photo-grid .primary-photo { min-height: 126px; }
+            .stage-mascot { width: 112px; height: 82px; margin: 0; }
+            .photo-copy { padding: 6px; }
+            .upload-plus { width: 26px; height: 26px; margin-bottom: 4px; font-size: 18px; }
+            .photo-title { font-size: 12px; }
+            .photo-hint { margin-top: 2px; font-size: 10px; }
+
+            #action-section .panel-body { padding-top: 10px; padding-bottom: 10px; }
+            .form-grid { gap: 10px; }
+            .field label { margin-bottom: 4px; font-size: 12px; white-space: nowrap; }
+            input, select { min-height: 39px; padding: 7px 10px; }
+            textarea { min-height: 70px; padding: 8px 10px; }
+            .action-chips { flex-wrap: nowrap; gap: 6px; margin-top: 7px; overflow: hidden; }
+            .action-chip { min-height: 32px; padding: 0 10px; font-size: 12px; white-space: nowrap; }
+            details.advanced { margin-top: 5px; }
+            details.advanced summary, details.connection-details summary { min-height: 30px; padding: 5px 0; font-size: 12px; }
+
+            .settings-panel .section-heading { margin-bottom: 7px; }
+            .provider-ready { margin: 0 0 8px; padding: 7px 9px; }
+            .settings-panel .field + .field { margin-top: 7px !important; }
+            .generation-options { gap: 7px; margin-top: 7px; }
+            .settings-panel .field-help { margin-top: 3px; font-size: 10px; line-height: 1.35; }
+            #key-storage-help { display: none; }
+            .key-links { gap: 6px 14px; margin-top: 5px; white-space: nowrap; }
+            .connection-details { margin-top: 5px; }
+            .connection-content { padding-bottom: 5px; }
+            .endpoint-value { padding: 6px 8px; font-size: 10px; }
+            .billing-note { margin: 7px 0; padding: 8px 9px; line-height: 1.35; }
+            .primary-button { min-height: 44px; }
+            .trust-copy { margin-top: 5px; white-space: nowrap; }
+            .status { margin-top: 5px; padding: 7px 8px; }
+            .footer-note { display: none; }
+
+            .result-top { margin-bottom: 6px; }
+            .result-layout { gap: 10px; }
+            .result-view .video-frame { height: 370px; min-height: 0; }
+            .result-view .video-frame video { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+            .result-actions p { margin-bottom: 10px; }
+            .result-actions .field { margin-bottom: 9px; }
+        }
+    </style>
+    <style id="meomeo-action-library">
+        .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; margin-bottom: 4px; }
+        .field-label-row label { margin: 0; }
+        .inline-text-button {
+            min-height: 28px;
+            padding: 0 2px;
+            color: #a13d5b;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid #e9b4c2;
+            border-radius: 0;
+            font-size: 12px;
+            font-weight: 780;
+        }
+        .inline-text-button:hover { color: var(--primary-hover); border-bottom-color: var(--primary); }
+        .prompt-save-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+        .prompt-save-row .secondary-button { min-height: 36px; padding: 6px 11px; font-size: 12px; }
+
+        dialog.action-library-dialog {
+            width: min(960px, calc(100vw - 28px));
+            max-height: min(760px, calc(100vh - 20px));
+            padding: 0;
+            overflow: hidden;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 18px 48px rgba(101, 54, 69, .2);
+        }
+        dialog.action-library-dialog::backdrop { background: rgba(68, 45, 52, .32); }
+        .action-library-shell { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: inherit; }
+        .action-library-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 20px 12px; border-bottom: 1px solid #f3dfe4; }
+        .action-library-head h2 { margin: 0; font-size: 18px; }
+        .action-library-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+        .dialog-close { min-width: 36px; min-height: 36px; padding: 0; color: #8e6974; background: #fff7f9; border: 1px solid #f1dbe1; border-radius: 10px; font-size: 18px; line-height: 1; }
+        .dialog-close:hover { color: var(--primary-hover); background: var(--primary-soft); }
+        .action-library-body { display: grid; grid-template-columns: minmax(260px, .78fr) minmax(440px, 1.22fr); min-height: 0; }
+        .action-library-list { min-height: 220px; max-height: 500px; padding: 12px; overflow: auto; border-right: 1px solid #f3dfe4; }
+        .action-library-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 10px; }
+        .action-library-item + .action-library-item { margin-top: 2px; }
+        .action-library-item:hover { background: #fff5f7; }
+        .action-library-item-name { min-width: 0; font-weight: 780; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .action-library-item-copy { margin: 2px 0 0; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .action-library-item-actions { display: flex; gap: 3px; flex: 0 0 auto; }
+        .list-action-button { min-height: 32px; padding: 0 7px; color: #915064; background: transparent; border: 0; border-radius: 8px; font-size: 12px; font-weight: 750; }
+        .list-action-button:hover { color: var(--primary-hover); background: var(--primary-soft); }
+        .list-action-button.danger:hover { color: var(--danger); background: var(--danger-soft); }
+        .action-library-empty { padding: 24px 12px; color: var(--muted); text-align: center; font-size: 12px; }
+        .action-editor { padding: 16px 18px; background: #fffafb; }
+        .action-editor h3 { margin: 0 0 4px; font-size: 15px; }
+        .action-editor-help { margin: 0 0 10px; color: var(--muted); font-size: 11px; }
+        .action-editor .field + .field { margin-top: 9px; }
+        .action-editor textarea { min-height: 112px; }
+        .action-editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+        .action-editor-actions .secondary-button, .action-editor-actions .primary-button { width: auto; min-height: 38px; padding: 7px 12px; font-size: 12px; }
+        .action-editor-actions .primary-button { min-width: 90px; }
+        .action-editor .status { margin-top: 8px; padding: 8px; }
+
+        @media (max-width: 620px) {
+            .welcome-actions { align-items: flex-start; flex-direction: column; }
+            .action-library-body { grid-template-columns: 1fr; overflow: auto; }
+            .action-library-list { max-height: 220px; border-right: 0; border-bottom: 1px solid #f3dfe4; }
+        }
+        @media (min-width: 901px) {
+            .field-label-row { margin-bottom: 2px; }
+            .inline-text-button { min-height: 22px; font-size: 11px; }
+            .prompt-save-row { margin-top: 5px; }
+            .action-library-head { padding: 18px 22px 13px; }
+            .action-editor textarea { min-height: 104px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M8.5 10.5c-1.6-1.9-4.2-.7-3.4 1.5.6 1.7 2.3 2.4 3.8 1.5M15.5 10.5c1.6-1.9 4.2-.7 3.4 1.5-.6 1.7-2.3 2.4-3.8 1.5"/>
+                    <path d="M7.8 15.4c.5-3.3 2.1-5.1 4.2-5.1s3.7 1.8 4.2 5.1c.5 3-1.2 4.8-4.2 4.8s-4.7-1.8-4.2-4.8Z"/>
+                    <path d="M8.3 7.5c-.7-.9-.5-2.2.4-2.9.9-.6 2.1-.4 2.7.5.6.9.4 2.2-.5 2.8-.9.6-2 .4-2.6-.4ZM15.7 7.5c.7-.9.5-2.2-.4-2.9-.9-.6-2.1-.4-2.7.5-.6.9-.4 2.2.5 2.8.9.6 2 .4 2.6-.4Z"/>
+                </svg>
+            </span>
+            <span>
+                <span class="brand-name">MEOMEO桌宠</span>
+                <span class="brand-sub" id="brand-sub">Make Your Pet Move.</span>
+            </span>
+        </div>
+        <div class="top-actions">
+            <div class="mode-switch" role="group" aria-label="生成模式">
+                <button class="mode-switch-button active" id="byok-mode-button" type="button">开源版 · 自带 Key</button>
+                <button class="mode-switch-button" id="hosted-mode-button" type="button">不想填 Key？一键生成</button>
+            </div>
+            <button class="ghost-button" id="language-button" type="button">English</button>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="welcome">
+            <div class="welcome-copy">
+                <p class="welcome-kicker" id="welcome-kicker">把最爱的 TA 留在桌面</p>
+                <h1 id="hero-title">今天想为 TA 做什么动作？</h1>
+                <p id="hero-copy">放入照片，挑个动作，填 Key，就能让 TA 出现在桌面。</p>
+                <div class="quick-path" aria-label="三步制作流程">
+                    <span id="quick-photo">① 放入照片</span>
+                    <span id="quick-action">② 挑个动作</span>
+                    <span id="quick-key">③ 填 Key 生成</span>
+                </div>
+                <div class="welcome-actions">
+                    <button class="primary-button" id="start-mascot-home" type="button">启动 MEO桌宠</button>
+                    <span class="field-help" id="start-mascot-status" role="status" aria-live="polite"></span>
+                </div>
+            </div>
+            <img class="welcome-mascots" src="assets/meomeo-mascots.png" alt="" aria-hidden="true">
+        </section>
+
+        <div class="studio-grid">
+            <div class="creation-stack">
+                <section class="panel creation-panel" id="photos-section">
+                    <div class="panel-body">
+                        <div class="section-heading">
+                            <span class="step-number">1</span>
+                            <div>
+                                <h2 id="photos-title">上传宠物照片</h2>
+                                <p id="photos-help">至少 1 张，正面、侧面、背面越全越稳定。</p>
+                            </div>
+                        </div>
+                        <div class="photo-grid">
+                            <input class="photo-input" id="file1" type="file" accept="image/jpeg,image/png,image/webp">
+                            <label class="photo-tile primary-photo" for="file1" data-preview="preview1">
+                                <img class="photo-preview" id="preview1" alt="" hidden>
+                                <img class="stage-mascot" src="assets/meomeo-mascots.png" alt="" aria-hidden="true">
+                                <span class="photo-copy"><span class="upload-plus" aria-hidden="true">＋</span><span class="photo-title" data-photo-title="0">正面照片</span><span class="photo-hint" data-photo-hint>点击选择</span></span>
+                            </label>
+                            <input class="photo-input" id="file2" type="file" accept="image/jpeg,image/png,image/webp">
+                            <label class="photo-tile" for="file2" data-preview="preview2">
+                                <img class="photo-preview" id="preview2" alt="" hidden>
+                                <span class="photo-copy"><span class="upload-plus" aria-hidden="true">＋</span><span class="photo-title" data-photo-title="1">侧面照片</span><span class="photo-hint" data-photo-hint>可选</span></span>
+                            </label>
+                            <input class="photo-input" id="file3" type="file" accept="image/jpeg,image/png,image/webp">
+                            <label class="photo-tile" for="file3" data-preview="preview3">
+                                <img class="photo-preview" id="preview3" alt="" hidden>
+                                <span class="photo-copy"><span class="upload-plus" aria-hidden="true">＋</span><span class="photo-title" data-photo-title="2">背面照片</span><span class="photo-hint" data-photo-hint>可选</span></span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel action-builder-panel" id="action-section">
+                    <div class="panel-body">
+                        <div class="section-heading">
+                            <span class="step-number">2</span>
+                            <div>
+                                <h2 id="action-title">选择宠物和动作</h2>
+                                <p id="action-help">点一下动作即可，详细描述可以展开修改。</p>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="pet-type" id="pet-type-label">宠物类型</label>
+                                <select id="pet-type">
+                                    <option value="cat">猫咪</option>
+                                    <option value="dog">狗狗</option>
+                                    <option value="other">其他宠物</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label for="action-select" id="action-select-label">动作</label>
+                                    <button class="inline-text-button" id="manage-actions" type="button">点击这里管理桌宠动作</button>
+                                </div>
+                                <select id="action-select"></select>
+                            </div>
+                        </div>
+                        <div class="action-chips" id="action-chips" role="group" aria-label="常用动作"></div>
+
+                        <details class="advanced">
+                            <summary id="prompt-summary">想自己调整动作描述</summary>
+                            <div class="advanced-content form-grid">
+                                <div class="field full">
+                                    <label for="image-prompt" id="image-prompt-label">外观与起始姿态</label>
+                                    <textarea id="image-prompt"></textarea>
+                                </div>
+                                <div class="field full">
+                                    <label for="video-prompt" id="video-prompt-label">动作过程</label>
+                                    <textarea id="video-prompt"></textarea>
+                                </div>
+                            </div>
+                            <div class="prompt-save-row">
+                                <button class="secondary-button" id="save-prompt-action" type="button">把这组提示词另存为动作</button>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="panel result-wrap result-view" id="result-section">
+                    <div class="panel-body">
+                        <div class="result-top">
+                            <div class="section-heading">
+                                <span class="step-number">4</span>
+                                <div>
+                                    <h2 id="result-title">预览并做成桌宠</h2>
+                                    <p id="result-help">满意后点击一次，软件会自动切帧、安装并重启桌宠。</p>
+                                </div>
+                            </div>
+                            <button class="secondary-button" id="result-back" type="button">重新选择动作</button>
+                        </div>
+                        <div class="result-layout">
+                            <div class="video-frame"><video id="result-video" controls loop muted playsinline></video></div>
+                            <div class="result-actions">
+                                <h3 id="video-ready-title">动作视频已生成</h3>
+                                <p id="video-ready-copy">先看看动作是否自然；不满意可回到上面调整描述后重新生成。</p>
+                                <div class="field">
+                                    <label for="action-name" id="action-name-label">桌宠里的动作名称</label>
+                                    <input id="action-name" maxlength="32" value="宠物新动作">
+                                </div>
+                                <button class="primary-button" id="install-button" type="button">一键做成桌宠</button>
+                                <div class="status" id="install-status" role="status" aria-live="polite"></div>
+                                <a class="download-link" id="download-link" download>下载动作包</a>
+                            </div>
+                        </div>
+
+                        <details class="advanced">
+                            <summary id="mascot-summary">桌宠大小和移动速度</summary>
+                            <div class="advanced-content">
+                                <div class="mascot-grid">
+                                    <div class="field"><label for="mascot-scale" id="scale-label">大小</label><select id="mascot-scale"><option value="1">100%</option><option value="2">200%</option><option value="3">300%</option></select></div>
+                                    <div class="field"><label for="walk-speed" id="walk-label">漫步速度</label><input id="walk-speed" type="number" min="1" max="12" value="2"></div>
+                                    <div class="field"><label for="run-speed" id="run-label">奔跑速度</label><input id="run-speed" type="number" min="1" max="18" value="4"></div>
+                                </div>
+                                <div class="mascot-save-row">
+                                    <button class="secondary-button" id="mascot-save" type="button">保存桌宠设置</button>
+                                    <span class="field-help" id="mascot-status" role="status" aria-live="polite"></span>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="panel settings-panel">
+                <div class="panel-body">
+                    <div class="section-heading">
+                        <span class="step-number">3</span>
+                        <div>
+                            <h2 id="settings-title">生成设置</h2>
+                            <p id="settings-help">选择厂家和模型，只需填写 Key。</p>
+                        </div>
+                    </div>
+
+                    <div class="byok-settings" id="byok-settings">
+                        <div class="provider-ready"><span class="provider-ready-dot" aria-hidden="true"></span><span id="provider-ready-text">厂家和接口已自动配置</span></div>
+
+                        <div class="field">
+                            <label for="provider-select" id="provider-label">视频厂家</label>
+                            <select id="provider-select"></select>
+                        </div>
+                        <div class="field" style="margin-top: 13px">
+                            <label for="model-select" id="model-label">视频模型</label>
+                            <select id="model-select"></select>
+                            <p class="field-help" id="model-help"></p>
+                        </div>
+                        <div class="generation-options">
+                            <div class="field"><label for="resolution-select" id="resolution-label">清晰度</label><select id="resolution-select"></select></div>
+                            <div class="field"><label for="duration-select" id="duration-label">动作时长</label><select id="duration-select"></select></div>
+                        </div>
+                        <div class="field" style="margin-top: 13px">
+                            <label for="api-key"><span id="key-label">API Key</span> <span class="required">*</span></label>
+                            <div class="key-row">
+                                <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴厂家提供的 Key">
+                                <button class="key-toggle" id="key-toggle" type="button">显示</button>
+                            </div>
+                            <p class="field-help" id="key-storage-help">只保存在这台电脑的本地界面中。</p>
+                            <div class="key-links">
+                                <a id="volcengine-key-guide" href="#" target="_blank" rel="noreferrer">火山 Key 教程</a>
+                                <a id="minimax-key-guide" href="#" target="_blank" rel="noreferrer">MiniMax Key 教程</a>
+                            </div>
+                        </div>
+
+                        <details class="connection-details">
+                            <summary id="connection-summary">厂家和接口已自动配置</summary>
+                            <div class="connection-content">
+                                <span class="field-help" id="endpoint-label">接口地址</span>
+                                <code class="endpoint-value" id="endpoint-value"></code>
+                            </div>
+                        </details>
+
+                        <div class="billing-note" id="billing-note">
+                            <span class="billing-icon" aria-hidden="true">♡</span><span id="billing-copy">本次费用由所选厂家直接从你的账号扣除。</span>
+                        </div>
+                    </div>
+
+                    <div class="hosted-settings" id="hosted-settings" hidden>
+                        <div class="field"><label for="hosted-model-select" id="hosted-model-label">托管模型</label><select id="hosted-model-select"></select></div>
+                        <div class="generation-options">
+                            <div class="field"><label for="hosted-resolution-select" id="hosted-resolution-label">清晰度</label><select id="hosted-resolution-select"></select></div>
+                            <div class="field"><label for="hosted-duration-select" id="hosted-duration-label">动作时长</label><select id="hosted-duration-select"></select></div>
+                        </div>
+                        <p class="hosted-audio-note" id="hosted-audio-note">默认生成无声视频，做成桌宠不受影响。</p>
+                        <hr class="hosted-divider">
+                        <div id="hosted-login-view">
+                            <p class="field-help" id="hosted-login-help">验证一次手机号，MEO币会一直保留在你的账号里。</p>
+                            <div class="hosted-login-form"><input id="hosted-phone" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="中国大陆手机号"><button class="secondary-button" id="hosted-send-code" type="button">获取验证码</button></div>
+                            <div class="hosted-login-form"><input id="hosted-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="填写 6 位验证码"><button class="primary-button" id="hosted-login" type="button">登录</button></div>
+                        </div>
+                        <div class="hosted-account" id="hosted-account-view" hidden>
+                            <div class="hosted-account-row"><span class="hosted-account-label" id="hosted-phone-mask">已验证手机号</span><span class="hosted-balance"><span id="hosted-balance">0.00</span> <small>MEO币</small></span></div>
+                            <div class="hosted-recharge"><input id="hosted-recharge-amount" type="number" min="1" max="1000" step="1" value="30" inputmode="numeric"><button class="primary-button" id="hosted-recharge" type="button">充值 MEO币</button></div>
+                            <button class="secondary-button hosted-balance-refresh" id="hosted-balance-refresh" type="button">刷新 MEO币余额</button>
+                        </div>
+                        <p class="hosted-price-note" id="hosted-price-note">正在读取本次生成价格…</p>
+                        <div class="status hosted-status" id="hosted-status" role="status" aria-live="polite"></div>
+                    </div>
+
+                    <button class="primary-button" id="generate-button" type="button">让 TA 动起来</button>
+                    <p class="trust-copy" id="trust-copy">开源版不代扣费用 · Key 只存在你的电脑里</p>
+                    <div class="status" id="generate-status" role="status" aria-live="polite"></div>
+                </div>
+            </aside>
+        </div>
+
+        <p class="footer-note" id="footer-note">开源版不收取生成费用；请自行遵守所选厂家的内容与素材规则。</p>
+    </main>
+
+    <dialog class="action-library-dialog" id="action-library-dialog" aria-labelledby="action-library-title">
+        <div class="action-library-shell">
+            <header class="action-library-head">
+                <div>
+                    <h2 id="action-library-title">动作管理</h2>
+                    <p id="action-library-hint">这里只管理下次生成用的动作；不会删除已经做好的桌宠动作。</p>
+                </div>
+                <button class="dialog-close" id="action-dialog-close" type="button" aria-label="关闭">×</button>
+            </header>
+            <div class="action-library-body">
+                <div class="action-library-list" id="action-library-list" aria-live="polite"></div>
+                <form class="action-editor" id="action-editor-form">
+                    <input id="editing-action-id" type="hidden">
+                    <h3 id="action-editor-title">新增动作</h3>
+                    <p class="action-editor-help" id="action-editor-help">动作名称和动作过程必填；起始姿势可选。</p>
+                    <div class="field">
+                        <label for="action-editor-name" id="action-editor-name-label">动作名称 <span class="required">*</span></label>
+                        <input id="action-editor-name" maxlength="32" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="action-editor-image" id="action-editor-image-label">外观与起始姿态（可选）</label>
+                        <textarea id="action-editor-image"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="action-editor-video" id="action-editor-video-label">动作过程 <span class="required">*</span></label>
+                        <textarea id="action-editor-video" required></textarea>
+                    </div>
+                    <div class="action-editor-actions">
+                        <button class="secondary-button" id="action-editor-new" type="button">新增动作</button>
+                        <button class="primary-button" id="action-editor-save" type="submit">保存动作</button>
+                    </div>
+                    <div class="status" id="action-editor-status" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="qwebchannel.js"></script>
+    <script src="hosted_service_config.js"></script>
+    <script>
+        const API_BASE = "http://127.0.0.1:8000";
+        const STORAGE_PREFIX = "meomeo";
+        const LEGACY_STORAGE_PREFIX = "anigenpet";
+
+        // 品牌改名后自动沿用旧版本地设置，避免用户重新填写已经保存的 Key。
+        function readLocalSetting(name) {
+            const currentKey = `${STORAGE_PREFIX}_${name}`;
+            const currentValue = localStorage.getItem(currentKey);
+            if (currentValue !== null) return currentValue;
+            const legacyValue = localStorage.getItem(`${LEGACY_STORAGE_PREFIX}_${name}`);
+            if (legacyValue !== null) localStorage.setItem(currentKey, legacyValue);
+            return legacyValue;
+        }
+
+        function writeLocalSetting(name, value) {
+            localStorage.setItem(`${STORAGE_PREFIX}_${name}`, value);
+        }
+
+        let currentLang = readLocalSetting("lang") || "zh";
+        let providerCatalog = [];
+        let selectedTemplate = null;
+        let generatedVideoId = "";
+        let pyGate = null;
+        let progressTimer = null;
+        let generationInProgress = false;
+        let generationMode = readLocalSetting("generation_mode") || "byok";
+        let hostedCatalog = null;
+        const HOSTED_API_BASE = String((window.MEOMEO_HOSTED_CONFIG || {}).api_base_url || "").replace(/\/$/, "");
+        let hostedToken = readLocalSetting("hosted_access_token") || "";
+        let hostedCodeCooldownTimer = null;
+        let hostedRechargePollTimer = null;
+        let hostedRechargeExpectedBalance = null;
+
+        const fallbackCatalog = [
+            {id:"minimax", name_zh:"MiniMax", name_en:"MiniMax", base_url:"https://api.minimaxi.com", key_tutorial_url:"https://platform.minimaxi.com/docs/guides/quickstart-preparation", key_console_url:"https://platform.minimaxi.com/user-center/basic-information/interface-key", key_help_url:"https://platform.minimaxi.com/user-center/basic-information/interface-key", models:[{id:"minimax-h3", api_model:"MiniMax-H3", name_zh:"MiniMax H3（推荐）", name_en:"MiniMax H3 (Recommended)", enabled:true, badge:"", duration_options:[5,10,15], default_duration:5, resolution_options:["768P","2K"], default_resolution:"768P"}]},
+            {id:"volcengine", name_zh:"火山方舟", name_en:"Volcengine Ark", base_url:"https://ark.cn-beijing.volces.com", key_tutorial_url:"https://www.volcengine.com/docs/82379/1795150", key_console_url:"https://console.volcengine.com/ark/region:ark+cn-beijing/apikey", key_help_url:"https://console.volcengine.com/ark/region:ark+cn-beijing/apikey", models:[{id:"seedance-2.5", api_model:"doubao-seedance-2-5-260628", name_zh:"Seedance 2.5（最新·推荐）", name_en:"Seedance 2.5 (Latest · Recommended)", enabled:true, badge:"NEW", duration_options:[5], default_duration:5, resolution_options:["720p"], default_resolution:"720p"},{id:"seedance-2.0", api_model:"doubao-seedance-2-0-260128", name_zh:"Seedance 2.0（稳定版）", name_en:"Seedance 2.0 (Stable)", enabled:true, badge:"", duration_options:[5], default_duration:5, resolution_options:["720p"], default_resolution:"720p"}]}
+        ];
+
+        // 旧版页面曾把动作直接写死在这里。保留它仅用于兼容旧缓存，页面实际只读取本地动作库。
+        const legacyTemplates = [
+            {id:"breath", species:["cat","dog","other"], zh:"呼吸眨眼", en:"Blink & Breathe", img_zh:"{pet}端正坐着，全身朝向前方，安静看着镜头。", img_en:"The {pet} sits upright, full body facing forward, looking calmly at the camera.", vid_zh:"{pet}保持原地坐姿，胸腹随呼吸轻微起伏，自然缓慢眨眼，耳朵偶尔轻动。", vid_en:"The {pet} remains seated in place, breathes gently, blinks naturally, and occasionally moves its ears."},
+            {id:"look_around", species:["cat","dog","other"], zh:"左看右看", en:"Look Left & Right", img_zh:"{pet}全身坐在画面中央，抬头看向前方。", img_en:"The {pet} sits full-body in the center, looking forward.", vid_zh:"{pet}先缓慢转头看向左边，停顿后再看向右边，尾巴轻轻摆动。", vid_en:"The {pet} slowly looks left, pauses, then looks right while gently moving its tail."},
+            {id:"sleep", species:["cat","dog","other"], zh:"趴下打盹", en:"Take a Nap", img_zh:"{pet}全身趴下，脑袋轻轻枕在前爪上，双眼微闭。", img_en:"The {pet} lies down with its head resting on its front paws and eyes half closed.", vid_zh:"{pet}慢慢闭眼进入打盹状态，身体随平缓呼吸轻微起伏，偶尔动一下耳朵。", vid_en:"The {pet} slowly closes its eyes and naps, breathing gently with an occasional ear twitch."},
+            {id:"stretch", species:["cat","dog","other"], zh:"伸懒腰", en:"Stretch", img_zh:"{pet}前半身贴近地面，前腿向前伸展，后半身抬起。", img_en:"The {pet} lowers its front body, stretches its front legs forward, and raises its hips.", vid_zh:"{pet}舒展身体完成一次自然的伸懒腰，然后收回身体端正坐好。", vid_en:"The {pet} completes a natural full-body stretch and then returns to a calm seated pose."},
+            {id:"lick_paw", species:["cat","dog"], zh:"舔爪洗脸", en:"Lick Paw", img_zh:"{pet}坐着并抬起一只前爪靠近嘴边。", img_en:"The {pet} sits and raises one front paw near its mouth.", vid_zh:"{pet}轻轻舔舐抬起的前爪，再用前爪擦拭脸颊，动作自然缓慢。", vid_en:"The {pet} gently licks the raised paw and then wipes its cheek in a slow natural motion."},
+            {id:"lick_body", species:["cat","dog"], zh:"侧身理毛", en:"Side Groom", img_zh:"{pet}侧坐并低头靠近身体侧面。", img_en:"The {pet} sits sideways and lowers its head toward its body.", vid_zh:"{pet}专注地舔舐和整理身体侧面的毛发，尾巴自然放松。", vid_en:"The {pet} carefully grooms the fur along its side while keeping its tail relaxed."},
+            {id:"rub_screen", species:["cat","dog","other"], zh:"蹭屏幕", en:"Rub Screen", img_zh:"{pet}全身靠近画面下边缘，头部微微偏向一侧。", img_en:"The {pet} stays close to the lower screen edge with its head slightly tilted.", vid_zh:"{pet}用脸颊和下巴轻轻来回蹭画面边缘，神情放松。", vid_en:"The {pet} gently rubs its cheek and chin along the screen edge, looking relaxed."},
+            {id:"walk", species:["cat","dog","other"], zh:"任务栏漫步", en:"Taskbar Walk", img_zh:"{pet}以完整侧面视角站立，四脚着地，准备行走。", img_en:"The {pet} stands in a complete side view on all four feet, ready to walk.", vid_zh:"固定相机。{pet}以跑步机方式在原地自然行走，四脚交替，身体中心不左右位移。", vid_en:"Fixed camera. The {pet} walks naturally in place like on a treadmill, keeping its body centered."},
+            {id:"sneak", species:["cat","dog","other"], zh:"低姿潜行", en:"Low Stalk", img_zh:"{pet}压低身体贴近地面，四肢微弯，专注看向前方。", img_en:"The {pet} lowers its body close to the ground with bent legs and looks forward.", vid_zh:"固定相机。{pet}以低矮姿态在原地缓慢潜行，身体中心保持不动。", vid_en:"Fixed camera. The {pet} slowly stalks in place with a low posture and a stable center."},
+            {id:"run_crazy", species:["cat","dog","other"], zh:"开心疯跑", en:"Happy Sprint", img_zh:"{pet}侧身站立，身体微微蓄力，准备向前跑。", img_en:"The {pet} stands sideways, slightly tensed and ready to run.", vid_zh:"固定相机。{pet}在原地快速跑步，四脚交替有力，神态兴奋，身体不跑出画面。", vid_en:"Fixed camera. The {pet} runs quickly in place with energetic alternating steps and stays inside the frame."},
+            {id:"peek_bottom", species:["cat","dog","other"], zh:"底部探头", en:"Peek Up", img_zh:"画面底边只露出{pet}的脑袋和眼睛，身体藏在下方。", img_en:"Only the {pet}'s head and eyes peek above the bottom edge while its body remains hidden.", vid_zh:"{pet}好奇地左右看，耳朵轻动，偶尔把头缩下去再探出来。", vid_en:"The {pet} looks around curiously, moves its ears, and occasionally ducks down and peeks up again."},
+            {id:"wiggle_butt", species:["cat","dog"], zh:"蓄力晃动", en:"Playful Wiggle", img_zh:"{pet}前半身伏低，后腿蓄力，目光锁定前方。", img_en:"The {pet} lowers its front body, braces its hind legs, and focuses ahead.", vid_zh:"{pet}保持前半身伏低，后半身俏皮地左右轻晃，尾巴尖跟着摆动。", vid_en:"The {pet} keeps its front body low and playfully wiggles its hips while moving the tail tip."},
+            {id:"sniff_lens", species:["cat","dog","other"], zh:"闻镜头", en:"Sniff Camera", img_zh:"{pet}靠近镜头，鼻子位于画面中央，大眼睛看向前方。", img_en:"The {pet} approaches the camera with its nose centered and eyes looking forward.", vid_zh:"{pet}靠近镜头轻轻闻嗅，鼻子和胡须细微动起来，随后稍稍歪头。", vid_en:"The {pet} gently sniffs the camera, moving its nose and whiskers, then tilts its head slightly."},
+            {id:"type_keys", species:["cat","dog","other"], zh:"敲小键盘", en:"Type on Keyboard", img_zh:"{pet}坐在小键盘前，两只前爪放在按键上方。", img_en:"The {pet} sits in front of a small keyboard with both front paws above the keys.", vid_zh:"{pet}用两只前爪交替轻快拍打键盘，动作专注又可爱。", vid_en:"The {pet} alternates its front paws to tap the keyboard with a focused and playful expression."},
+            {id:"roll_belly", species:["cat","dog","other"], zh:"开心翻滚", en:"Happy Roll", img_zh:"{pet}侧躺在地上，四肢自然弯曲，身体放松。", img_en:"The {pet} lies on its side with relaxed, naturally bent legs.", vid_zh:"{pet}在原地开心地左右翻滚，四只脚轻轻挥动，最后回到侧躺姿势。", vid_en:"The {pet} happily rolls from side to side, waves its paws gently, and returns to lying on its side."},
+            {id:"meow_sound", species:["cat","dog"], zh:"抬头叫唤", en:"Look Up & Call", img_zh:"{pet}端正坐着，小脑袋微微仰起，嘴巴闭合。", img_en:"The {pet} sits upright with its head slightly raised and mouth closed.", vid_zh:"{pet}微微仰脸，嘴巴自然张合两次，像在轻声叫主人，耳朵跟着轻动。", vid_en:"The {pet} raises its face and naturally opens its mouth twice as if calling its owner, with small ear movements."},
+            {id:"toy_gift", species:["cat","dog","other"], zh:"送玩具球", en:"Bring a Toy", img_zh:"{pet}嘴里叼着一个很小的玩具球，全身面向镜头。", img_en:"The {pet} faces the camera while carrying a very small toy ball in its mouth.", vid_zh:"{pet}叼着玩具球向镜头走近，在中央放下球，然后坐好期待地看向镜头。", vid_en:"The {pet} walks toward the camera with the toy, drops it in the center, sits, and looks up expectantly."},
+            {id:"sulk_back", species:["cat","dog","other"], zh:"赌气背对", en:"Sulk Back View", img_zh:"{pet}完全背对镜头坐着，只看到背部、后脑勺和尾巴。", img_en:"The {pet} sits completely facing away, showing only its back, head, and tail.", vid_zh:"{pet}保持背对姿势，身体不动，只有尾巴慢慢左右扫动。", vid_en:"The {pet} remains facing away and still while slowly sweeping its tail from side to side."},
+            {id:"lay_flat", species:["cat","dog","other"], zh:"侧躺放空", en:"Lie Flat", img_zh:"{pet}完整侧躺在地上，双眼微闭，身体放松。", img_en:"The {pet} lies fully on its side with relaxed body and half-closed eyes.", vid_zh:"{pet}侧躺休息，胸腹随呼吸缓慢起伏，四肢和尾巴自然放松。", vid_en:"The {pet} rests on its side, breathing slowly with relaxed legs and tail."},
+            {id:"tail_wag", species:["dog","cat","other"], featured_for:["dog"], zh:"开心摇尾巴", en:"Happy Tail Wag", img_zh:"{pet}端正坐在画面中央，抬头看向镜头，尾巴完整可见。", img_en:"The {pet} sits in the center, looks up at the camera, and keeps its full tail visible.", vid_zh:"{pet}开心地连续摇动尾巴，身体轻轻跟着晃动，眼神期待。", vid_en:"The {pet} happily wags its tail, gently moves its body with the rhythm, and looks expectant."},
+            {id:"paw_wave", species:["dog","cat","other"], zh:"抬爪打招呼", en:"Wave a Paw", img_zh:"{pet}端正坐着，一只前爪微微抬起，另一只前爪支撑身体。", img_en:"The {pet} sits upright with one front paw slightly raised and the other supporting its body.", vid_zh:"{pet}把抬起的前爪轻轻挥动两次，像在向主人打招呼，然后放回原位。", vid_en:"The {pet} gently waves the raised paw twice as if greeting its owner, then puts it down."},
+            {id:"dog_head_tilt", species:["dog"], featured_for:["dog"], zh:"狗狗歪头", en:"Dog Head Tilt", img_zh:"狗狗端正坐着，鼻尖朝向镜头，两只耳朵和完整上半身清楚可见。", img_en:"The dog sits upright facing the camera with both ears and its upper body fully visible.", vid_zh:"狗狗听到动静后先竖起或转动耳朵，再把头自然歪向一侧，停顿一下后换向，身体保持稳定。", vid_en:"The dog reacts to a sound, moves its ears, naturally tilts its head to one side, pauses, then tilts the other way while keeping its body steady."},
+            {id:"dog_play_bow", species:["dog"], featured_for:["dog"], zh:"邀请玩耍", en:"Play Bow", img_zh:"狗狗四脚着地，前腿向前伸直、胸口贴近地面，臀部抬高，尾巴完整可见。", img_en:"The dog stands on all fours in a play bow with straight front legs, chest low, hips raised, and full tail visible.", vid_zh:"狗狗保持典型的玩耍鞠躬姿势，前腿轻轻踏动，尾巴快速摇摆，随后兴奋地抬起身体又伏低一次。", vid_en:"The dog holds a classic play bow, lightly paws the ground, wags its tail quickly, rises with excitement, then bows once more."},
+            {id:"dog_shake_coat", species:["dog"], featured_for:["dog"], zh:"甩甩毛发", en:"Shake Coat", img_zh:"狗狗四脚稳稳站立，全身完整位于画面中央，头部朝向前方。", img_en:"The dog stands firmly on all fours with its full body centered and head facing forward.", vid_zh:"固定相机。狗狗从头部开始快速甩动毛发，波动自然传到身体和尾巴，四脚始终站稳，最后恢复端正站姿。", vid_en:"Fixed camera. The dog shakes from its head through its coat and tail while keeping all four paws planted, then returns to a steady stance."},
+            {id:"dog_high_five", species:["dog"], featured_for:["dog"], zh:"抬爪击掌", en:"High Five", img_zh:"狗狗端正坐着，一只前爪抬到胸口高度，另一只前爪稳稳支撑身体。", img_en:"The dog sits upright with one front paw raised to chest height and the other supporting its body.", vid_zh:"狗狗看着镜头，把抬起的前爪向前伸出做一次清楚的击掌动作，停顿后收回前爪并坐好。", vid_en:"The dog looks at the camera, reaches the raised paw forward for one clear high five, pauses, then returns the paw and sits neatly."},
+            {id:"dog_fetch", species:["dog"], featured_for:["dog"], zh:"叼玩具回来", en:"Fetch Toy", img_zh:"狗狗面向镜头站立，嘴里轻轻叼着一个小玩具球，四脚和尾巴完整可见。", img_en:"The dog stands facing the camera with a small toy ball gently held in its mouth, all four paws and tail visible.", vid_zh:"狗狗叼着玩具球小跑到画面中央，放下玩具，后退半步坐好，开心摇尾巴等待表扬。", vid_en:"The dog trots to the center carrying a toy ball, sets it down, steps back, sits, and happily wags its tail for praise."},
+            {id:"dog_sniff_patrol", species:["dog"], zh:"低头嗅闻", en:"Sniff Patrol", img_zh:"狗狗四脚着地，头部自然低下，鼻尖靠近地面，身体完整侧向可见。", img_en:"The dog stands on all fours with its head lowered, nose close to the ground, and full body visible from the side.", vid_zh:"固定相机。狗狗用短促连续的鼻息沿地面左右嗅闻，缓慢迈出几小步，耳朵随注意方向转动。", vid_en:"Fixed camera. The dog takes short repeated sniffs along the ground, walks a few slow steps, and turns its ears toward points of interest."},
+            {id:"knead", species:["cat"], zh:"猫咪踩奶", en:"Cat Kneading", img_zh:"{pet}趴在柔软垫子上，两只前爪放在身前。", img_en:"The {pet} lies on a soft cushion with both front paws placed ahead.", vid_zh:"{pet}闭着眼，两只前爪有节奏地交替按压柔软垫子，尾巴放松。", vid_en:"The {pet} closes its eyes and rhythmically presses the soft cushion with alternating front paws."},
+            {id:"loaf", species:["cat"], zh:"猫咪揣手", en:"Cat Loaf", img_zh:"{pet}把四肢收在身体下方，呈圆润的面包状趴姿。", img_en:"The {pet} tucks all legs under its body in a round loaf pose.", vid_zh:"{pet}保持揣手姿势不动，只做轻微呼吸和自然眨眼。", vid_en:"The {pet} keeps the loaf pose still with only gentle breathing and natural blinking."},
+            {id:"box_sit", species:["cat","dog","other"], zh:"坐进纸箱", en:"Sit in a Box", img_zh:"{pet}坐在一个浅纸箱里，头部、前胸和两只前爪露在外面。", img_en:"The {pet} sits in a shallow cardboard box with its head, chest, and front paws visible.", vid_zh:"纸箱保持静止，{pet}先向左歪头，再向右歪头，好奇看着镜头。", vid_en:"The box stays still while the {pet} tilts its head left and then right, looking curiously at the camera."},
+            {id:"climb_wall", species:["cat"], zh:"猫咪爬墙", en:"Cat Wall Climb", img_zh:"{pet}侧身贴在竖直表面上，前爪向上抓握，后腿蹬住下方。", img_en:"The {pet} clings sideways to a vertical surface with front paws reaching up and hind legs braced below.", vid_zh:"{pet}在白色竖直表面上原地向上攀爬，四爪交替，身体不移出画面。", vid_en:"The {pet} climbs upward in place on a white vertical surface with alternating paws and stays inside the frame."}
+        ];
+
+        // 猫和狗的骨骼、步态、清洁习惯与情绪表达不同。共享动作保留同一个名称，
+        // 但狗狗选择会使用独立提示词，不再只是把“猫咪”替换成“狗狗”。
+        const speciesPromptOverrides = {
+            dog: {
+                breath:{img_zh:"狗狗自然坐在后腿上，前腿直立支撑，身体完整朝向镜头，嘴巴放松闭合。", img_en:"The dog sits naturally on its haunches with straight front legs, full body facing the camera, and mouth relaxed and closed.", vid_zh:"狗狗保持稳定坐姿，胸口随呼吸轻微起伏，自然眨眼，耳朵偶尔转向声音，身体不过度摇晃。", vid_en:"The dog holds a steady sit, breathes gently through the chest, blinks naturally, and occasionally turns its ears toward a sound."},
+                look_around:{img_zh:"狗狗端正坐在画面中央，鼻尖朝前，两只耳朵和胸口完整可见。", img_en:"The dog sits centered with its nose forward, both ears and chest fully visible.", vid_zh:"狗狗先用鼻尖带动头部转向左侧，耳朵跟随声音转动，停顿后再看向右侧，身体保持坐稳。", vid_en:"The dog leads with its nose to look left as its ears track the sound, pauses, then looks right while staying seated."},
+                sleep:{img_zh:"狗狗胸腹贴地趴下，下巴自然放在两只前爪之间，双眼微闭。", img_en:"The dog lies on its chest with its chin resting naturally between both front paws and eyes half closed.", vid_zh:"狗狗缓慢闭眼打盹，胸口随平稳呼吸起伏，耳朵偶尔轻弹，前爪和身体保持放松。", vid_en:"The dog slowly closes its eyes, naps with calm chest movement, gives an occasional ear twitch, and keeps its paws relaxed."},
+                stretch:{img_zh:"狗狗四脚着地做晨间伸展，前腿向前伸直、胸口降低，臀部自然抬高。", img_en:"The dog begins a morning stretch on all fours with front legs extended, chest lowered, and hips naturally raised.", vid_zh:"狗狗先把前腿充分向前伸展并压低胸口，再向前迈一步拉伸后腿，最后恢复自然站姿。", vid_en:"The dog fully stretches its front legs and lowers its chest, steps forward to extend the hind legs, then returns to a natural stand."},
+                lick_paw:{img_zh:"狗狗自然坐着，一只前爪稍微抬起靠近嘴边，身体保持平衡。", img_en:"The dog sits naturally with one front paw slightly raised near its mouth while staying balanced.", vid_zh:"狗狗短暂舔舐抬起的前爪两三下，低头检查爪面，然后把前爪稳稳放回地面。", vid_en:"The dog briefly licks the raised paw two or three times, inspects it, then places the paw firmly back on the ground."},
+                lick_body:{img_zh:"狗狗侧坐并把头转向身体侧面，后腿和尾巴自然放松。", img_en:"The dog sits to one side and turns its head toward its flank with relaxed hind legs and tail.", vid_zh:"狗狗低头短暂舔舐身体侧面的毛发，停下抬头观察，再回头整理一次，动作符合犬类习惯。", vid_en:"The dog briefly licks the fur on its flank, pauses to look up, then grooms once more with natural canine movement."},
+                rub_screen:{img_zh:"狗狗靠近画面下边缘站好，鼻尖和一侧脸颊靠近屏幕边缘。", img_en:"The dog stands close to the lower screen edge with its nose and one cheek near the border.", vid_zh:"狗狗先用鼻尖轻碰画面边缘，再用一侧脸颊缓慢蹭过，尾巴轻摇，最后抬头看向镜头。", vid_en:"The dog gently nudges the screen edge with its nose, rubs one cheek along it, softly wags its tail, then looks up."},
+                walk:{img_zh:"狗狗以完整侧面视角四脚站立，背线自然，头部朝向行走方向。", img_en:"The dog stands in full side view on all four paws with a natural topline and head facing the walking direction.", vid_zh:"固定相机。狗狗以自然犬类步态在原地行走，对角腿协调交替，背部轻微起伏，身体中心不左右位移。", vid_en:"Fixed camera. The dog walks in place with a natural canine gait, coordinated alternating legs, subtle back movement, and a stable center."},
+                sneak:{img_zh:"狗狗谨慎压低肩部，四肢微弯，鼻尖朝前嗅闻，尾巴保持较低位置。", img_en:"The dog cautiously lowers its shoulders with bent legs, nose sniffing forward, and tail held low.", vid_zh:"固定相机。狗狗以谨慎的低姿态原地迈小步，鼻子轻嗅，耳朵向前注意，身体中心保持稳定。", vid_en:"Fixed camera. The dog takes careful low steps in place, lightly sniffs, points its ears forward, and keeps its body centered."},
+                run_crazy:{img_zh:"狗狗完整侧身站立，前腿微弯、后腿蓄力，嘴巴放松，准备兴奋奔跑。", img_en:"The dog stands in full side view with bent front legs, braced hind legs, and a relaxed mouth, ready to sprint.", vid_zh:"固定相机。狗狗以自然奔跑步态在原地快速跑动，前后腿有力交替，耳朵和尾巴随节奏摆动，身体不跑出画面。", vid_en:"Fixed camera. The dog runs quickly in place with a natural canine stride, energetic leg cycles, rhythmic ears and tail, and stays in frame."},
+                wiggle_butt:{img_zh:"狗狗做玩耍鞠躬，前腿向前伸、胸口降低，臀部抬高，尾巴完整可见。", img_en:"The dog holds a play bow with front legs extended, chest low, hips raised, and full tail visible.", vid_zh:"狗狗保持玩耍鞠躬，尾巴大幅快速摇动并带动后半身左右摆动，前爪兴奋地轻踏两下。", vid_en:"The dog holds the play bow, wags its tail broadly so the hindquarters sway, and excitedly taps both front paws."},
+                sniff_lens:{img_zh:"狗狗靠近镜头，湿润鼻尖位于画面中央，眼睛和两只耳朵清楚可见。", img_en:"The dog approaches the camera with its wet nose centered and both eyes and ears clearly visible.", vid_zh:"狗狗用短促连续的鼻息靠近镜头嗅闻，鼻翼轻动，随后后退一点并自然歪头观察。", vid_en:"The dog takes several short sniffs toward the lens, moves its nostrils, then steps back slightly and tilts its head."},
+                roll_belly:{img_zh:"狗狗侧躺在地上，四肢自然弯曲，腹部和尾巴清楚可见。", img_en:"The dog lies on its side with naturally bent legs and its belly and tail clearly visible.", vid_zh:"狗狗从侧躺翻到仰躺，四只脚放松地轻轻摆动，尾巴拍动地面，然后翻回侧躺姿势。", vid_en:"The dog rolls from its side onto its back, loosely moves all four paws, thumps its tail, then rolls back to its side."},
+                meow_sound:{img_zh:"狗狗端正坐着，头部微微抬起，嘴巴闭合，两只耳朵完整可见。", img_en:"The dog sits upright with its head slightly raised, mouth closed, and both ears fully visible.", vid_zh:"狗狗抬头看向主人，嘴巴自然张合两次做轻声叫唤，胸口和下颌轻微配合，随后闭嘴等待。", vid_en:"The dog looks up at its owner, naturally opens its mouth twice for a soft call with subtle jaw and chest motion, then waits quietly."},
+                toy_gift:{img_zh:"狗狗面向镜头四脚站立，嘴里轻轻叼着小玩具球，尾巴完整可见。", img_en:"The dog stands facing the camera with a small toy ball gently held in its mouth and its full tail visible.", vid_zh:"狗狗叼着玩具球小跑到中央，低头放下玩具，后退半步坐好，快速摇尾巴期待表扬。", vid_en:"The dog trots to the center carrying a toy, lowers its head to drop it, steps back, sits, and wags its tail for praise."},
+                sulk_back:{img_zh:"狗狗背对镜头坐着，后脑勺、背部和尾巴完整可见，耳朵略微向后。", img_en:"The dog sits facing away with the back of its head, body, and tail visible and ears slightly back.", vid_zh:"狗狗保持背对坐姿，耳朵偶尔向后转动，尾巴先安静放低，再缓慢扫动一次。", vid_en:"The dog remains seated facing away, occasionally turns its ears back, keeps its tail low, then gives one slow sweep."},
+                tail_wag:{img_zh:"狗狗自然坐在后腿上，前腿稳稳支撑，抬头看向镜头，整条尾巴清楚可见。", img_en:"The dog sits naturally on its haunches with steady front legs, looks up at the camera, and keeps its full tail visible.", vid_zh:"狗狗大幅连续摇尾巴，摆动带动臀部轻轻左右晃动，耳朵放松，嘴角微张呈开心期待状态。", vid_en:"The dog wags its tail in broad repeated arcs, lets its hindquarters sway gently, relaxes its ears, and looks happily expectant."},
+                paw_wave:{img_zh:"狗狗端正坐着，一只前爪抬到胸口高度，另一只前爪和后腿保持身体平衡。", img_en:"The dog sits upright with one front paw raised to chest height while the other paw and hind legs keep it balanced.", vid_zh:"狗狗把抬起的前爪向前伸出并轻轻上下摆动两次，像在打招呼，随后稳稳放回地面。", vid_en:"The dog reaches the raised paw forward and gently moves it twice as a greeting, then places it firmly back on the ground."},
+                box_sit:{img_zh:"狗狗坐在尺寸合适的浅纸箱里，头部、胸口和两只前爪露出，耳朵不被遮挡。", img_en:"The dog sits in a suitably sized shallow box with its head, chest, and both front paws visible and ears unobstructed.", vid_zh:"纸箱保持静止，狗狗先用鼻子嗅一下箱边，再抬头向左、向右歪头观察，尾巴在箱内轻动。", vid_en:"The box stays still while the dog sniffs its edge, then looks up and tilts its head left and right as its tail moves softly inside."}
+            }
+        };
+
+        // 动作库由本地 API 保存。删除动作只会从这里移除生成模板，绝不会碰 Shimeji 已安装动作。
+        const templates = [];
+
+        const i18n = {
+            zh: {
+                brandSub:"Make Your Pet Move.", mode:"开源版 · 自带 Key", byokMode:"开源版 · 自带 Key", hostedMode:"不想填 Key？一键生成", lang:"English",
+                welcomeKicker:"把最爱的 TA 留在桌面", heroTitle:"今天想为 TA 做什么动作？", heroCopy:"放入照片，挑个动作，填 Key，就能让 TA 出现在桌面。", quickPhoto:"① 放入照片", quickAction:"② 挑个动作", quickKey:"③ 填 Key 生成",
+                startMascot:"启动 MEO桌宠", startMascotStarted:"MEO桌宠已启动。", startMascotFailed:"桌宠没有启动成功，请查看 logs 文件夹后重试。", startMascotDesktopOnly:"请在 Windows 桌面程序内启动 MEO桌宠。",
+                photosTitle:"上传宠物照片", photosHelp:"正面至少 1 张；侧面、背面会在厂家支持多图时使用。", minimaxH3PhotosHelp:"MiniMax H3：正面图作为起始画面；侧面、背面作为参考图一起使用，能更像同一只宠物。", hostedPhotosHelp:"托管版支持 1～3 张参考图；正面、侧面、背面一起上传会更像同一只宠物。", photoTitles:["正面照片","侧面照片","背面照片"], photoHints:["点击选择","可选","可选"], photoUnused:"本次不使用", selected:"已选择",
+                actionTitle:"选择宠物和动作", actionHelp:"选一个动作；需要专属动作可点“点击这里管理桌宠动作”。", petType:"宠物类型", petOptions:{cat:"猫咪",dog:"狗狗",other:"其他宠物"}, actionSelect:"动作", manageActions:"点击这里管理桌宠动作",
+                promptSummary:"查看并调整本次生成提示词", imagePrompt:"外观与起始姿态", videoPrompt:"动作过程", savePromptAction:"把这组提示词另存为动作",
+                actionLibraryTitle:"动作管理", actionLibraryHint:"这里只管理下次生成用的动作；不会删除已经做好的桌宠动作。", actionLibrarySpecies:"当前管理：{pet}动作", newAction:"新增动作", editAction:"编辑", deleteAction:"删除", emptyActions:"还没有动作。填写右侧内容后保存一个。", actionEditorHelp:"动作名称和动作过程必填；起始姿势可选。", actionNameInput:"动作名称", actionImageInput:"外观与起始姿态（可选）", actionVideoInput:"动作过程", saveAction:"保存动作", close:"关闭", actionSaved:"动作已保存。", actionDeleted:"动作已删除；已安装的桌宠动作没有变化。", deleteActionConfirm:"删除“{name}”这个生成动作吗？已安装的桌宠动作不会被删除。", actionLoading:"正在读取动作库…",
+                settingsTitle:"生成设置", settingsHelp:"选择厂家和模型，只需填写 Key。", provider:"视频厂家", model:"视频模型", resolution:"清晰度", duration:"动作时长", key:"API Key", keyPlaceholder:"粘贴厂家提供的 Key", show:"显示", hide:"隐藏", keyStorage:"只保存在这台电脑的本地界面中。",
+                providerReady:"厂家和接口已自动配置", volcengineKeyGuide:"火山 Key 教程", minimaxKeyGuide:"MiniMax Key 教程", connectionSummary:"查看已配置的接口", endpointLabel:"接口地址", billing:"本次费用由所选厂家直接从你的账号扣除。", generate:"让 TA 动起来", trust:"开源版不代扣费用 · Key 只存在你的电脑里",
+                hostedSettingsTitle:"一键托管生成", hostedSettingsHelp:"不用填 Key，登录后就能直接生成。", hostedHeroCopy:"放入照片，挑个动作，登录后就能直接生成。", hostedQuickKey:"③ 一键生成", hostedModelLabel:"托管模型", hostedAudio:"模型可能带原生音频；做成桌宠时只取画面，不保证也不需要音频。", hostedLoginHelp:"验证一次手机号，MEO币会一直保留在你的账号里。", hostedPhone:"中国大陆手机号", hostedCode:"填写 6 位验证码", hostedSendCode:"获取验证码", hostedSendingCode:"正在发送…", hostedResendCode:"{seconds} 秒后重发", hostedLogin:"登录", hostedRecharge:"充值 MEO币", hostedRefreshBalance:"刷新 MEO币余额", hostedRefreshingBalance:"正在刷新…", hostedBalanceRefreshed:"余额已刷新。", hostedRechargeReceived:"充值成功，MEO币已到账。", hostedRechargePending:"正在等待支付宝确认到账…", hostedRechargeCheckLater:"付款完成后可点击“刷新 MEO币余额”查看。", hostedPriceLoading:"正在读取本次生成价格…", hostedPrice:"本次生成需要 {price} MEO币。生成失败会自动退回。", hostedUnavailable:"托管服务尚未连接，暂时请使用开源版 · 自带 Key。", hostedLoginUnavailable:"手机号登录正在配置中，请暂时使用开源版 · 自带 Key。", hostedNeedLogin:"请先验证手机号后再生成。", hostedCodeSent:"验证码已发送，请留意手机短信。", hostedLoggedIn:"登录成功，MEO币已同步。", hostedRechargeOpened:"已打开支付宝。付款完成后回到这里，余额会自动刷新。", hostedProgress:["正在把照片安全上传到 MEOMEO 服务…","视频正在生成，通常需要几分钟…","仍在生成，请不要关闭窗口…"], hostedStart:"开始生成（MEO币）", hostedAccount:"已验证手机号",
+                progress:["正在把照片交给视频厂家…","厂家正在生成动作视频，通常需要几分钟…","还在生成，请不要关闭窗口…"],
+                resultTitle:"预览并做成桌宠", resultHelp:"满意后点击一次，软件会自动切帧、安装并重启桌宠。", resultBack:"重新选择动作", readyTitle:"动作视频已生成", readyCopy:"先看看动作是否自然；不满意可回到上面调整描述后重新生成。", actionName:"桌宠里的动作名称", defaultName:"宠物新动作", install:"一键做成桌宠", installing:"正在切帧并安装桌宠…", installed:"安装完成，桌宠已经重新启动。", installFailed:"桌宠没有启动成功，请重新点击一次；若仍失败，请查看 logs 文件夹。", download:"下载动作包",
+                mascotSummary:"桌宠大小和移动速度", scale:"大小", walk:"漫步速度", run:"奔跑速度", saveMascot:"保存桌宠设置", mascotSaved:"设置已保存。", desktopOnly:"请在 Windows 桌面程序内使用一键安装。",
+                footer:"开源版不收取生成费用；请自行遵守所选厂家的内容与素材规则。", errors:{photo:"请至少上传 1 张宠物照片。", key:"请填写 API Key。", model:"请选择一个当前可用的模型。", action:"请先选择一个动作，或在“管理动作”中添加一个。", resultLocked:"视频已经生成。若想再生成，请先点击“重新选择动作”。", network:"无法连接本地服务，请确认桌面程序仍在运行。", generic:"操作失败，请稍后重试。"},
+                modelPending:"该型号已预留，但要等官方 API Model ID 发布后才会启用。"
+            },
+            en: {
+                brandSub:"Make Your Pet Move.", mode:"Open source · Bring your key", byokMode:"Open source · Bring your key", hostedMode:"No key? Generate in one click", lang:"中文",
+                welcomeKicker:"Keep your favorite friend on your desktop", heroTitle:"What action should we make for them today?", heroCopy:"Add a photo, pick an action, and paste your key once. MeoMeo handles the rest.", quickPhoto:"① Add photos", quickAction:"② Pick an action", quickKey:"③ Paste key & go",
+                startMascot:"Start MEO desktop pet", startMascotStarted:"MEO desktop pet has started.", startMascotFailed:"The desktop pet could not start. Check the logs folder and try again.", startMascotDesktopOnly:"Start MEO desktop pet in the Windows app.",
+                photosTitle:"Upload pet photos", photosHelp:"Add at least one front view. Side and back views are used when the provider supports multiple images.", minimaxH3PhotosHelp:"MiniMax H3: the front photo is the starting frame; side and back photos are used as references to preserve the same pet.", hostedPhotosHelp:"Hosted MiniMax H3: the front photo is the starting frame; side and back photos are used as references.", photoTitles:["Front view","Side view","Back view"], photoHints:["Choose photo","Optional","Optional"], photoUnused:"Not used this time", selected:"Selected",
+                actionTitle:"Choose pet and action", actionHelp:"Pick an action, or manage desktop-pet actions to make a custom one.", petType:"Pet type", petOptions:{cat:"Cat",dog:"Dog",other:"Other pet"}, actionSelect:"Action", manageActions:"Manage desktop-pet actions",
+                promptSummary:"Review and adjust this generation prompt", imagePrompt:"Appearance and starting pose", videoPrompt:"Motion", savePromptAction:"Save these prompts as an action",
+                actionLibraryTitle:"Manage actions", actionLibraryHint:"Only future generation templates are managed here. Installed desktop-pet actions stay untouched.", actionLibrarySpecies:"Managing: {pet} actions", newAction:"New action", editAction:"Edit", deleteAction:"Delete", emptyActions:"No actions yet. Fill in the form on the right and save one.", actionEditorHelp:"Action name and motion are required. Starting pose is optional.", actionNameInput:"Action name", actionImageInput:"Appearance and starting pose (optional)", actionVideoInput:"Motion", saveAction:"Save action", close:"Close", actionSaved:"Action saved.", actionDeleted:"Action deleted. Installed desktop-pet actions are unchanged.", deleteActionConfirm:"Delete “{name}” from generation actions? Installed desktop-pet actions will not be deleted.", actionLoading:"Loading action library…",
+                settingsTitle:"Generation settings", settingsHelp:"Provider, model, and key are all here.", provider:"Video provider", model:"Video model", resolution:"Resolution", duration:"Duration", key:"API Key", keyPlaceholder:"Paste the key from your provider", show:"Show", hide:"Hide", keyStorage:"Stored only in this local interface on this computer.",
+                providerReady:"Provider and API are ready", volcengineKeyGuide:"Volcengine Key guide", minimaxKeyGuide:"MiniMax Key guide", connectionSummary:"View configured endpoint", endpointLabel:"API endpoint", billing:"This generation is billed directly by the selected provider.", generate:"Make Them Move", trust:"Open source · No extra charge · Key stays on this computer",
+                hostedSettingsTitle:"One-click hosted generation", hostedSettingsHelp:"No key. Sign in and generate directly.", hostedHeroCopy:"Add photos, choose an action, then sign in to generate directly.", hostedQuickKey:"③ Generate in one click", hostedModelLabel:"Hosted model", hostedAudio:"A model may include native audio. Desktop-pet creation uses only frames, so audio is neither required nor guaranteed.", hostedLoginHelp:"Verify your phone once. Your MEO credits stay with your account.", hostedPhone:"Mainland China phone number", hostedCode:"Enter the 6-digit code", hostedSendCode:"Send code", hostedSendingCode:"Sending…", hostedResendCode:"Resend in {seconds}s", hostedLogin:"Sign in", hostedRecharge:"Recharge MEO", hostedRefreshBalance:"Refresh MEO balance", hostedRefreshingBalance:"Refreshing…", hostedBalanceRefreshed:"Balance refreshed.", hostedRechargeReceived:"Recharge complete. MEO credits are available.", hostedRechargePending:"Waiting for Alipay to confirm your payment…", hostedRechargeCheckLater:"After payment, use Refresh MEO balance to check again.", hostedPriceLoading:"Loading this generation price…", hostedPrice:"This generation uses {price} MEO credits. Failed jobs are refunded automatically.", hostedUnavailable:"The hosted service is not connected yet. Please use Open source · Bring your key for now.", hostedLoginUnavailable:"Phone sign-in is still being configured. Use Open source · Bring your key for now.", hostedNeedLogin:"Verify your phone before generating.", hostedCodeSent:"Code sent. Check your phone.", hostedLoggedIn:"Signed in. Your MEO credits are synced.", hostedRechargeOpened:"Alipay has opened. Return here after payment; your balance will refresh automatically.", hostedProgress:["Uploading your photos safely to MEOMEO…","The video is generating. This may take a few minutes…","Still generating. Please keep this window open…"], hostedStart:"Generate with MEO credits", hostedAccount:"Verified phone",
+                progress:["Sending photos to the provider…","The provider is generating your video. This may take a few minutes…","Still generating. Please keep this window open…"],
+                resultTitle:"Preview and create desktop pet", resultHelp:"When ready, one click slices, installs, and restarts the desktop pet.", resultBack:"Choose another action", readyTitle:"Action video is ready", readyCopy:"Preview the motion. If needed, adjust the description and generate again.", actionName:"Action name in desktop pet", defaultName:"New pet action", install:"Create desktop pet", installing:"Slicing frames and installing…", installed:"Installed. The desktop pet has restarted.", installFailed:"The desktop pet did not start. Try once more; if it still fails, check the logs folder.", download:"Download action package",
+                mascotSummary:"Desktop pet size and speed", scale:"Size", walk:"Walk speed", run:"Run speed", saveMascot:"Save desktop pet settings", mascotSaved:"Settings saved.", desktopOnly:"Use one-click install inside the Windows desktop app.",
+                footer:"The open-source edition charges no generation fee. Follow your provider's content and asset policies.", errors:{photo:"Upload at least one pet photo.", key:"Enter an API key.", model:"Choose a currently available model.", action:"Choose an action, or add one in Manage actions.", resultLocked:"This video is already generated. Choose another action before generating again.", network:"Cannot reach the local service. Make sure the desktop app is still running.", generic:"The operation failed. Please try again."},
+                modelPending:"This model is reserved and will be enabled after an official API Model ID is published."
+            }
+        };
+
+        function dict() { return i18n[currentLang]; }
+        function petWord() { const map = currentLang === "zh" ? {cat:"猫咪",dog:"狗狗",other:"宠物"} : {cat:"cat",dog:"dog",other:"pet"}; return map[document.getElementById("pet-type").value]; }
+        // QtWebEngine 自带的旧版 Chromium 不支持 String.replaceAll，使用兼容写法避免页面初始化中断。
+        function fillPet(text) { return text.split("{pet}").join(petWord()); }
+        function actionName(item) {
+            return currentLang === "zh" ? (item.name_zh || item.zh || "宠物动作") : (item.name_en || item.en || item.name_zh || item.zh || "Pet action");
+        }
+        function templatePrompt(item, field) {
+            const legacyField = field === "image_prompt_zh" ? "img_zh" : field === "image_prompt_en" ? "img_en" : field === "video_prompt_zh" ? "vid_zh" : "vid_en";
+            return fillPet(item[field] || item[legacyField] || "");
+        }
+
+        function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value; }
+        function setStatus(id, message, type="info") { const el = document.getElementById(id); el.textContent = message; el.className = `status show ${type}`; }
+        function clearStatus(id) { const el = document.getElementById(id); el.textContent = ""; el.className = "status"; }
+
+        function updatePhotoUsageHint() {
+            const t = dict();
+            const hosted = generationMode === "hosted";
+            const providerId = document.getElementById("provider-select").value;
+            const frontOnly = false;
+            const help = hosted
+                ? t.hostedPhotosHelp
+                : providerId === "minimax"
+                    ? t.minimaxH3PhotosHelp
+                    : t.photosHelp;
+            setText("photos-help", help);
+            document.querySelectorAll(".photo-tile").forEach((tile, index) => {
+                const input = document.getElementById(`file${index + 1}`);
+                const unused = frontOnly && index > 0;
+                input.disabled = unused;
+                tile.classList.toggle("not-used", unused);
+                tile.setAttribute("aria-disabled", String(unused));
+                const hint = tile.querySelector("[data-photo-hint]");
+                if (hint) hint.textContent = unused ? t.photoUnused : (input.files.length ? t.selected : t.photoHints[index]);
+            });
+        }
+
+        function applyLanguage() {
+            const t = dict();
+            document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+            setText("brand-sub", t.brandSub); setText("byok-mode-button", t.byokMode); setText("hosted-mode-button", t.hostedMode); setText("language-button", t.lang);
+            setText("welcome-kicker", t.welcomeKicker); setText("hero-title", t.heroTitle); setText("hero-copy", t.heroCopy); setText("quick-photo", t.quickPhoto); setText("quick-action", t.quickAction); setText("quick-key", t.quickKey); setText("start-mascot-home", t.startMascot); setText("photos-title", t.photosTitle); setText("photos-help", t.photosHelp);
+            document.querySelectorAll("[data-photo-title]").forEach((el, index) => el.textContent = t.photoTitles[index]);
+            document.querySelectorAll("[data-photo-hint]").forEach((el, index) => el.textContent = document.getElementById(`file${index + 1}`).files.length ? t.selected : t.photoHints[index]);
+            setText("action-title", t.actionTitle); setText("action-help", t.actionHelp); setText("pet-type-label", t.petType); setText("action-select-label", t.actionSelect); setText("manage-actions", t.manageActions);
+            Array.from(document.getElementById("pet-type").options).forEach(option => option.textContent = t.petOptions[option.value]);
+            setText("prompt-summary", t.promptSummary); setText("image-prompt-label", t.imagePrompt); setText("video-prompt-label", t.videoPrompt); setText("save-prompt-action", t.savePromptAction);
+            setText("action-library-title", t.actionLibraryTitle); setText("action-library-hint", t.actionLibraryHint); setText("action-editor-help", t.actionEditorHelp); setText("action-editor-name-label", t.actionNameInput); setText("action-editor-image-label", t.actionImageInput); setText("action-editor-video-label", t.actionVideoInput); setText("action-editor-new", t.newAction); setText("action-editor-save", t.saveAction); document.getElementById("action-dialog-close").setAttribute("aria-label", t.close);
+            setText("settings-title", t.settingsTitle); setText("settings-help", t.settingsHelp); setText("provider-label", t.provider); setText("model-label", t.model); setText("resolution-label", t.resolution); setText("duration-label", t.duration); setText("key-label", t.key);
+            document.getElementById("api-key").placeholder = t.keyPlaceholder; setText("key-toggle", document.getElementById("api-key").type === "password" ? t.show : t.hide); setText("key-storage-help", t.keyStorage);
+            setText("provider-ready-text", t.providerReady); setText("volcengine-key-guide", t.volcengineKeyGuide); setText("minimax-key-guide", t.minimaxKeyGuide); setText("connection-summary", t.connectionSummary); setText("endpoint-label", t.endpointLabel); setText("billing-copy", t.billing); setText("generate-button", t.generate); setText("trust-copy", t.trust);
+            setText("hosted-model-label", t.hostedModelLabel); setText("hosted-resolution-label", t.resolution); setText("hosted-duration-label", t.duration); setText("hosted-audio-note", t.hostedAudio); setText("hosted-login-help", t.hostedLoginHelp); setText("hosted-send-code", t.hostedSendCode); setText("hosted-login", t.hostedLogin); setText("hosted-recharge", t.hostedRecharge); setText("hosted-balance-refresh", t.hostedRefreshBalance); setText("hosted-phone-mask", t.hostedAccount);
+            document.getElementById("hosted-phone").placeholder = t.hostedPhone; document.getElementById("hosted-code").placeholder = t.hostedCode;
+            setText("result-title", t.resultTitle); setText("result-help", t.resultHelp); setText("result-back", t.resultBack); setText("video-ready-title", t.readyTitle); setText("video-ready-copy", t.readyCopy); setText("action-name-label", t.actionName); setText("install-button", t.install); setText("download-link", t.download);
+            setText("mascot-summary", t.mascotSummary); setText("scale-label", t.scale); setText("walk-label", t.walk); setText("run-label", t.run); setText("mascot-save", t.saveMascot); setText("footer-note", t.footer);
+            renderProviders(); renderActions(false); if (hostedCatalog) renderHostedCatalog();
+            if (!generatedVideoId) document.getElementById("action-name").value = t.defaultName;
+            if (document.getElementById("action-library-dialog").open) { renderActionLibraryList(); refreshActionEditorText(); }
+            if (pyGate && pyGate.change_language) pyGate.change_language(currentLang);
+            applyGenerationModeUI();
+        }
+
+        function updateGenerateButtonState() {
+            const button = document.getElementById("generate-button");
+            const hostedReady = generationMode !== "hosted" || Boolean(hostedToken && hostedCatalog && hostedCatalog.generation_enabled);
+            button.disabled = !selectedTemplate || generationInProgress || Boolean(generatedVideoId) || !hostedReady;
+        }
+
+        function renderActions(resetPrompt=true) {
+            const petType = document.getElementById("pet-type").value;
+            const select = document.getElementById("action-select");
+            const previous = select.value;
+            const available = templates.filter(item => item.species === petType);
+            select.innerHTML = "";
+            if (!available.length) {
+                const option = document.createElement("option");
+                option.textContent = currentLang === "zh" ? "暂无动作，请点击“管理动作”添加" : "No actions yet — add one in Manage actions";
+                option.disabled = true;
+                option.selected = true;
+                select.appendChild(option);
+                select.disabled = true;
+                selectedTemplate = null;
+                renderActionChips([]);
+                updateGenerateButtonState();
+                return;
+            }
+            select.disabled = false;
+            available.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.id;
+                option.textContent = actionName(item);
+                select.appendChild(option);
+            });
+            if (available.some(item => item.id === previous)) select.value = previous;
+            selectedTemplate = available.find(item => item.id === select.value) || available[0];
+            renderActionChips(available);
+            if (resetPrompt || !document.getElementById("image-prompt").value) updatePrompts();
+            updateGenerateButtonState();
+        }
+
+        function renderActionChips(available) {
+            const wrap = document.getElementById("action-chips");
+            wrap.innerHTML = "";
+            available.slice(0, 6).forEach(item => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `action-chip${item.id === document.getElementById("action-select").value ? " active" : ""}`;
+                button.dataset.templateId = item.id;
+                button.textContent = actionName(item);
+                button.addEventListener("click", () => {
+                    document.getElementById("action-select").value = item.id;
+                    updatePrompts();
+                });
+                wrap.appendChild(button);
+            });
+        }
+
+        function syncActionChips() {
+            const selected = document.getElementById("action-select").value;
+            document.querySelectorAll("#action-chips .action-chip").forEach(button => {
+                button.classList.toggle("active", button.dataset.templateId === selected);
+            });
+        }
+
+        function updatePrompts() {
+            selectedTemplate = templates.find(item => item.id === document.getElementById("action-select").value);
+            if (!selectedTemplate) { updateGenerateButtonState(); return; }
+            const languageSuffix = currentLang === "zh" ? "zh" : "en";
+            document.getElementById("image-prompt").value = templatePrompt(selectedTemplate, `image_prompt_${languageSuffix}`);
+            document.getElementById("video-prompt").value = templatePrompt(selectedTemplate, `video_prompt_${languageSuffix}`);
+            syncActionChips();
+            updateGenerateButtonState();
+        }
+
+        function renderProviders() {
+            if (!providerCatalog.length) return;
+            const providerSelect = document.getElementById("provider-select");
+            const wanted = providerSelect.value || readLocalSetting("provider") || "minimax";
+            providerSelect.innerHTML = "";
+            providerCatalog.forEach(provider => {
+                const option = document.createElement("option"); option.value = provider.id; option.textContent = currentLang === "zh" ? provider.name_zh : provider.name_en; providerSelect.appendChild(option);
+            });
+            providerSelect.value = providerCatalog.some(item => item.id === wanted) ? wanted : "minimax";
+            renderModels();
+        }
+
+        function selectOptions(select, values, wanted, labelForValue) {
+            const options = Array.isArray(values) ? values : [];
+            select.innerHTML = "";
+            options.forEach(value => {
+                const option = document.createElement("option");
+                option.value = String(value);
+                option.textContent = labelForValue(value);
+                select.appendChild(option);
+            });
+            const preferred = String(wanted || "");
+            select.value = options.some(value => String(value) === preferred) ? preferred : (options.length ? String(options[0]) : "");
+            select.disabled = options.length <= 1;
+        }
+
+        function durationLabel(value) { return currentLang === "zh" ? `${value} 秒` : `${value} sec`; }
+
+        function renderByokGenerationOptions(provider, model) {
+            const resolutionSelect = document.getElementById("resolution-select");
+            const durationSelect = document.getElementById("duration-select");
+            if (!provider || !model) {
+                selectOptions(resolutionSelect, [], "", String); selectOptions(durationSelect, [], "", durationLabel); return;
+            }
+            const prefix = `${provider.id}_${model.id}`;
+            const resolutions = model.resolution_options || [model.default_resolution || "768P"];
+            const durations = model.duration_options || [model.default_duration || 5];
+            selectOptions(resolutionSelect, resolutions, readLocalSetting(`resolution_${prefix}`) || model.default_resolution, String);
+            selectOptions(durationSelect, durations, readLocalSetting(`duration_${prefix}`) || model.default_duration || 5, durationLabel);
+        }
+
+        function renderModels() {
+            const provider = providerCatalog.find(item => item.id === document.getElementById("provider-select").value);
+            if (!provider) return;
+            const modelSelect = document.getElementById("model-select");
+            let wanted = readLocalSetting(`model_${provider.id}`) || (provider.id === "minimax" ? "minimax-h3" : "seedance-2.5");
+            // 2.5 正式开放后的第一次启动自动选中新版，之后尊重用户自己的选择。
+            const seedance25MigrationKey = "seedance_25_default_migrated";
+            if (provider.id === "volcengine" && !readLocalSetting(seedance25MigrationKey)) {
+                wanted = "seedance-2.5";
+                writeLocalSetting(seedance25MigrationKey, "1");
+            }
+            modelSelect.innerHTML = "";
+            provider.models.forEach(model => {
+                const option = document.createElement("option"); option.value = model.id; option.textContent = currentLang === "zh" ? model.name_zh : model.name_en; option.disabled = !model.enabled; modelSelect.appendChild(option);
+            });
+            const firstEnabledModel = provider.models.find(item => item.enabled);
+            modelSelect.value = provider.models.some(item => item.id === wanted && item.enabled) ? wanted : (firstEnabledModel ? firstEnabledModel.id : "");
+            document.getElementById("api-key").value = readLocalSetting(`key_${provider.id}`) || "";
+            setText("endpoint-value", provider.base_url);
+            const pending = provider.models.some(model => !model.enabled);
+            setText("model-help", pending ? dict().modelPending : "");
+            const model = provider.models.find(item => item.id === modelSelect.value && item.enabled) || firstEnabledModel;
+            renderByokGenerationOptions(provider, model);
+            updatePhotoUsageHint();
+        }
+
+        async function loadProviders() {
+            try {
+                const response = await fetch(`${API_BASE}/api/providers`);
+                if (!response.ok) throw new Error("catalog");
+                const data = await response.json();
+                providerCatalog = data.providers;
+            } catch (_) {
+                providerCatalog = fallbackCatalog;
+            }
+            const volcengine = providerCatalog.find(item => item.id === "volcengine");
+            const minimax = providerCatalog.find(item => item.id === "minimax");
+            document.getElementById("volcengine-key-guide").href = volcengine?.key_tutorial_url || volcengine?.key_console_url || "https://console.volcengine.com/ark/region:ark+cn-beijing/apikey";
+            document.getElementById("minimax-key-guide").href = minimax?.key_tutorial_url || minimax?.key_console_url || "https://platform.minimaxi.com/docs/guides/quickstart-preparation";
+            renderProviders();
+        }
+
+        function actionEditorValue(item, key) {
+            const suffix = currentLang === "zh" ? "zh" : "en";
+            return fillPet(item[`${key}_${suffix}`] || item[`${key}_zh`] || item[`${key}_en`] || "");
+        }
+
+        function actionLibrarySpeciesLabel() {
+            const petType = document.getElementById("pet-type").value;
+            return dict().actionLibrarySpecies.split("{pet}").join(dict().petOptions[petType]);
+        }
+
+        function refreshActionEditorText() {
+            const editingId = document.getElementById("editing-action-id").value;
+            setText("action-editor-title", editingId ? dict().editAction : dict().newAction);
+            document.getElementById("action-library-hint").textContent = `${dict().actionLibraryHint} ${actionLibrarySpeciesLabel()}`;
+        }
+
+        function renderActionLibraryList() {
+            const list = document.getElementById("action-library-list");
+            const petType = document.getElementById("pet-type").value;
+            const available = templates.filter(item => item.species === petType);
+            list.innerHTML = "";
+            if (!available.length) {
+                const empty = document.createElement("p");
+                empty.className = "action-library-empty";
+                empty.textContent = dict().emptyActions;
+                list.appendChild(empty);
+                return;
+            }
+            available.forEach(item => {
+                const row = document.createElement("div");
+                row.className = "action-library-item";
+                const copy = document.createElement("div");
+                copy.style.minWidth = "0";
+                const name = document.createElement("div"); name.className = "action-library-item-name"; name.textContent = actionName(item);
+                const prompt = document.createElement("p"); prompt.className = "action-library-item-copy"; prompt.textContent = actionEditorValue(item, "video_prompt");
+                copy.append(name, prompt);
+                const actions = document.createElement("div"); actions.className = "action-library-item-actions";
+                const edit = document.createElement("button"); edit.type = "button"; edit.className = "list-action-button"; edit.textContent = dict().editAction; edit.addEventListener("click", () => beginEditAction(item.id));
+                const remove = document.createElement("button"); remove.type = "button"; remove.className = "list-action-button danger"; remove.textContent = dict().deleteAction; remove.addEventListener("click", () => deleteActionLibraryItem(item.id));
+                actions.append(edit, remove); row.append(copy, actions); list.appendChild(row);
+            });
+        }
+
+        function resetActionEditor(prefill=null) {
+            document.getElementById("editing-action-id").value = "";
+            document.getElementById("action-editor-name").value = prefill?.name || "";
+            document.getElementById("action-editor-image").value = prefill?.image_prompt || "";
+            document.getElementById("action-editor-video").value = prefill?.video_prompt || "";
+            clearStatus("action-editor-status");
+            refreshActionEditorText();
+        }
+
+        function beginEditAction(actionId) {
+            const item = templates.find(candidate => candidate.id === actionId);
+            if (!item) return;
+            document.getElementById("editing-action-id").value = item.id;
+            document.getElementById("action-editor-name").value = actionName(item);
+            document.getElementById("action-editor-image").value = actionEditorValue(item, "image_prompt");
+            document.getElementById("action-editor-video").value = actionEditorValue(item, "video_prompt");
+            clearStatus("action-editor-status");
+            refreshActionEditorText();
+            document.getElementById("action-editor-name").focus();
+        }
+
+        function openActionLibrary(prefill=null) {
+            const dialog = document.getElementById("action-library-dialog");
+            if (!dialog.open) dialog.showModal();
+            renderActionLibraryList();
+            resetActionEditor(prefill);
+            document.getElementById("action-editor-name").focus();
+        }
+
+        async function loadActionLibrary() {
+            try {
+                const response = await fetch(`${API_BASE}/api/action-library`);
+                if (!response.ok) throw new Error(await parseError(response));
+                const data = await response.json();
+                if (!Array.isArray(data.actions)) throw new Error(dict().errors.generic);
+                templates.splice(0, templates.length, ...data.actions);
+                renderActions(true);
+                if (document.getElementById("action-library-dialog").open) renderActionLibraryList();
+            } catch (error) {
+                templates.splice(0, templates.length);
+                renderActions(true);
+                setStatus("generate-status", error instanceof TypeError ? dict().errors.network : (error.message || dict().errors.generic), "error");
+            }
+        }
+
+        async function saveActionLibraryItem(event) {
+            event.preventDefault();
+            const actionId = document.getElementById("editing-action-id").value;
+            const payload = {
+                species: document.getElementById("pet-type").value,
+                language: currentLang,
+                name: document.getElementById("action-editor-name").value.trim(),
+                image_prompt: document.getElementById("action-editor-image").value.trim(),
+                video_prompt: document.getElementById("action-editor-video").value.trim(),
+            };
+            if (!payload.name) return setStatus("action-editor-status", currentLang === "zh" ? "请填写动作名称。" : "Enter an action name.", "error");
+            if (!payload.video_prompt) return setStatus("action-editor-status", currentLang === "zh" ? "请填写动作过程提示词。" : "Enter the motion prompt.", "error");
+            const saveButton = document.getElementById("action-editor-save");
+            saveButton.disabled = true;
+            try {
+                const response = await fetch(`${API_BASE}/api/action-library${actionId ? `/${encodeURIComponent(actionId)}` : ""}`, {
+                    method: actionId ? "PUT" : "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(payload),
+                });
+                if (!response.ok) throw new Error(await parseError(response));
+                const data = await response.json();
+                const index = templates.findIndex(item => item.id === data.action.id);
+                if (index >= 0) templates.splice(index, 1, data.action); else templates.push(data.action);
+                renderActions(true);
+                document.getElementById("action-select").value = data.action.id;
+                updatePrompts();
+                renderActionLibraryList();
+                resetActionEditor();
+                setStatus("action-editor-status", dict().actionSaved, "success");
+            } catch (error) {
+                setStatus("action-editor-status", error instanceof TypeError ? dict().errors.network : (error.message || dict().errors.generic), "error");
+            } finally {
+                saveButton.disabled = false;
+            }
+        }
+
+        async function deleteActionLibraryItem(actionId) {
+            const item = templates.find(candidate => candidate.id === actionId);
+            if (!item) return;
+            const message = dict().deleteActionConfirm.split("{name}").join(actionName(item));
+            if (!window.confirm(message)) return;
+            try {
+                const response = await fetch(`${API_BASE}/api/action-library/${encodeURIComponent(actionId)}`, {method:"DELETE"});
+                if (!response.ok) throw new Error(await parseError(response));
+                const index = templates.findIndex(candidate => candidate.id === actionId);
+                if (index >= 0) templates.splice(index, 1);
+                renderActions(true);
+                renderActionLibraryList();
+                resetActionEditor();
+                setStatus("action-editor-status", dict().actionDeleted, "success");
+            } catch (error) {
+                setStatus("action-editor-status", error instanceof TypeError ? dict().errors.network : (error.message || dict().errors.generic), "error");
+            }
+        }
+
+        function handlePhoto(fileInput, previewId) {
+            const file = fileInput.files[0]; const preview = document.getElementById(previewId); const tile = fileInput.nextElementSibling;
+            if (!file) { preview.hidden = true; preview.removeAttribute("src"); tile.classList.remove("has-image"); return; }
+            const reader = new FileReader(); reader.onload = event => { preview.src = event.target.result; preview.hidden = false; tile.classList.add("has-image"); applyLanguage(); }; reader.readAsDataURL(file);
+        }
+
+        async function parseError(response) {
+            try { const data = await response.json(); return data.detail || data.message || dict().errors.generic; } catch (_) { return dict().errors.generic; }
+        }
+
+        function meoAmount(fen) { return (Number(fen || 0) / 100).toFixed(2); }
+
+        function hostedHeaders(includeJson=false) {
+            const headers = {};
+            if (hostedToken) headers.Authorization = `Bearer ${hostedToken}`;
+            if (includeJson) headers["Content-Type"] = "application/json";
+            return headers;
+        }
+
+        function applyGenerationModeUI() {
+            const hosted = generationMode === "hosted";
+            const t = dict();
+            document.getElementById("byok-settings").hidden = hosted;
+            document.getElementById("hosted-settings").hidden = !hosted;
+            document.getElementById("byok-mode-button").classList.toggle("active", !hosted);
+            document.getElementById("hosted-mode-button").classList.toggle("active", hosted);
+            document.getElementById("byok-mode-button").setAttribute("aria-pressed", String(!hosted));
+            document.getElementById("hosted-mode-button").setAttribute("aria-pressed", String(hosted));
+            setText("settings-title", hosted ? t.hostedSettingsTitle : t.settingsTitle);
+            setText("settings-help", hosted ? t.hostedSettingsHelp : t.settingsHelp);
+            setText("hero-copy", hosted ? t.hostedHeroCopy : t.heroCopy);
+            setText("quick-key", hosted ? t.hostedQuickKey : t.quickKey);
+            setText("generate-button", hosted ? t.hostedStart : t.generate);
+            setText("trust-copy", hosted ? (currentLang === "zh" ? "不需要 API Key · MEO币仅用于本次托管生成" : "No API key · MEO credits are used only for hosted generation") : t.trust);
+            updatePhotoUsageHint();
+            updateGenerateButtonState();
+        }
+
+        function renderHostedAccount(account=null) {
+            const loginView = document.getElementById("hosted-login-view");
+            const accountView = document.getElementById("hosted-account-view");
+            const authenticated = Boolean(hostedToken && account);
+            const loginEnabled = Boolean(HOSTED_API_BASE && hostedCatalog && hostedCatalog.login_enabled);
+            loginView.hidden = authenticated;
+            accountView.hidden = !authenticated;
+            ["hosted-phone", "hosted-code", "hosted-send-code", "hosted-login"].forEach(id => { document.getElementById(id).disabled = !loginEnabled; });
+            if (!authenticated && hostedCatalog && !loginEnabled) setStatus("hosted-status", dict().hostedLoginUnavailable, "info");
+            if (authenticated) {
+                setText("hosted-phone-mask", account.phone_masked || dict().hostedAccount);
+                setText("hosted-balance", meoAmount(account.balance_fen));
+            }
+            updateGenerateButtonState();
+        }
+
+        function renderHostedCatalog() {
+            const t = dict();
+            const modelSelect = document.getElementById("hosted-model-select");
+            const resolutionSelect = document.getElementById("hosted-resolution-select");
+            const durationSelect = document.getElementById("hosted-duration-select");
+            const models = hostedCatalog && Array.isArray(hostedCatalog.models) ? hostedCatalog.models.filter(model => model.enabled !== false) : [];
+            if (!HOSTED_API_BASE || !hostedCatalog || !models.length) {
+                selectOptions(modelSelect, [], "", String); selectOptions(resolutionSelect, [], "", String); selectOptions(durationSelect, [], "", durationLabel);
+                setText("hosted-price-note", t.hostedUnavailable);
+                updateGenerateButtonState();
+                return;
+            }
+            const defaultModel = models.find(model => model.default) || models[0];
+            const wantedModel = readLocalSetting("hosted_model") || defaultModel.id;
+            selectOptions(modelSelect, models.map(model => model.id), wantedModel, id => {
+                const model = models.find(item => item.id === id);
+                return currentLang === "zh" ? model.name_zh : model.name_en;
+            });
+            const model = models.find(item => item.id === modelSelect.value) || defaultModel;
+            const resolutions = model.resolution_options || [];
+            const durations = model.duration_options || [];
+            selectOptions(resolutionSelect, resolutions, readLocalSetting(`hosted_resolution_${model.id}`) || model.default_resolution, String);
+            selectOptions(durationSelect, durations, readLocalSetting(`hosted_duration_${model.id}`) || model.default_duration, durationLabel);
+            const price = Number(model.prices_fen?.[resolutionSelect.value]?.[durationSelect.value] || 0);
+            setText("hosted-price-note", price > 0 ? t.hostedPrice.split("{price}").join(meoAmount(price)) : t.hostedUnavailable);
+            updateGenerateButtonState();
+        }
+
+        async function refreshHostedAccount(showError=false) {
+            if (!HOSTED_API_BASE || !hostedToken) { renderHostedAccount(); return null; }
+            try {
+                const response = await fetch(`${HOSTED_API_BASE}/v1/account`, {headers: hostedHeaders()});
+                if (response.status === 401) {
+                    hostedToken = "";
+                    writeLocalSetting("hosted_access_token", "");
+                    renderHostedAccount();
+                    return null;
+                }
+                if (!response.ok) throw new Error(await parseError(response));
+                const data = await response.json();
+                renderHostedAccount(data);
+                return data;
+            } catch (error) {
+                if (showError) setStatus("hosted-status", error instanceof TypeError ? dict().hostedUnavailable : (error.message || dict().errors.generic), "error");
+                return null;
+            }
+        }
+
+        function stopHostedRechargePolling() {
+            if (hostedRechargePollTimer) window.clearInterval(hostedRechargePollTimer);
+            hostedRechargePollTimer = null;
+            hostedRechargeExpectedBalance = null;
+        }
+
+        function startHostedRechargePolling(previousBalanceFen, rechargeAmountFen) {
+            stopHostedRechargePolling();
+            const expectedBalance = Number(previousBalanceFen || 0) + Number(rechargeAmountFen || 0);
+            hostedRechargeExpectedBalance = expectedBalance;
+            let attempts = 0;
+            const poll = async () => {
+                attempts += 1;
+                const account = await refreshHostedAccount(false);
+                if (hostedRechargeExpectedBalance !== expectedBalance) return;
+                if (account && Number(account.balance_fen) >= expectedBalance) {
+                    stopHostedRechargePolling();
+                    setStatus("hosted-status", dict().hostedRechargeReceived, "success");
+                    return;
+                }
+                if (attempts >= 40) {
+                    stopHostedRechargePolling();
+                    setStatus("hosted-status", dict().hostedRechargeCheckLater, "info");
+                }
+            };
+            window.setTimeout(poll, 2000);
+            hostedRechargePollTimer = window.setInterval(poll, 3000);
+        }
+
+        async function refreshHostedBalanceManually() {
+            const button = document.getElementById("hosted-balance-refresh");
+            button.disabled = true;
+            setText("hosted-balance-refresh", dict().hostedRefreshingBalance);
+            try {
+                const account = await refreshHostedAccount(true);
+                if (account) setStatus("hosted-status", dict().hostedBalanceRefreshed, "success");
+            } finally {
+                button.disabled = false;
+                setText("hosted-balance-refresh", dict().hostedRefreshBalance);
+            }
+        }
+
+        async function loadHostedCatalog() {
+            if (!HOSTED_API_BASE) { renderHostedCatalog(); renderHostedAccount(); return; }
+            try {
+                const response = await fetch(`${HOSTED_API_BASE}/v1/catalog`);
+                if (!response.ok) throw new Error(await parseError(response));
+                hostedCatalog = await response.json();
+                renderHostedCatalog();
+                await refreshHostedAccount(false);
+            } catch (error) {
+                hostedCatalog = null;
+                renderHostedCatalog();
+                if (generationMode === "hosted") setStatus("hosted-status", dict().hostedUnavailable, "error");
+            }
+        }
+
+        async function sendHostedCode() {
+            const phone = document.getElementById("hosted-phone").value.trim();
+            if (!/^1[3-9]\d{9}$/.test(phone)) return setStatus("hosted-status", currentLang === "zh" ? "请输入正确的中国大陆手机号。" : "Enter a valid mainland China phone number.", "error");
+            if (!HOSTED_API_BASE) return setStatus("hosted-status", dict().hostedUnavailable, "error");
+            if (!hostedCatalog || !hostedCatalog.login_enabled) return setStatus("hosted-status", dict().hostedLoginUnavailable, "info");
+            const button = document.getElementById("hosted-send-code"); button.disabled = true; setText("hosted-send-code", dict().hostedSendingCode);
+            try {
+                const form = new FormData(); form.append("phone", phone);
+                const response = await fetch(`${HOSTED_API_BASE}/v1/auth/send-code`, {method:"POST", body:form});
+                if (!response.ok) throw new Error(await parseError(response));
+                setStatus("hosted-status", dict().hostedCodeSent, "success");
+                document.getElementById("hosted-code").focus();
+                startHostedCodeCooldown(Number((await response.clone().json().catch(() => ({}))).resend_after || 60));
+            } catch (error) {
+                setStatus("hosted-status", error instanceof TypeError ? dict().hostedUnavailable : (error.message || dict().errors.generic), "error");
+            } finally { if (!hostedCodeCooldownTimer) { button.disabled = false; setText("hosted-send-code", dict().hostedSendCode); } }
+        }
+
+        function startHostedCodeCooldown(seconds) {
+            const button = document.getElementById("hosted-send-code");
+            if (hostedCodeCooldownTimer) window.clearInterval(hostedCodeCooldownTimer);
+            let remaining = Math.max(1, Math.min(120, Number(seconds) || 60));
+            button.disabled = true;
+            const render = () => setText("hosted-send-code", dict().hostedResendCode.split("{seconds}").join(String(remaining)));
+            render();
+            hostedCodeCooldownTimer = window.setInterval(() => {
+                remaining -= 1;
+                if (remaining <= 0) {
+                    window.clearInterval(hostedCodeCooldownTimer); hostedCodeCooldownTimer = null;
+                    button.disabled = false; setText("hosted-send-code", dict().hostedSendCode);
+                    return;
+                }
+                render();
+            }, 1000);
+        }
+
+        async function loginHostedAccount() {
+            if (!hostedCatalog || !hostedCatalog.login_enabled) return setStatus("hosted-status", dict().hostedLoginUnavailable, "info");
+            const phone = document.getElementById("hosted-phone").value.trim();
+            const code = document.getElementById("hosted-code").value.trim();
+            if (!/^1[3-9]\d{9}$/.test(phone) || !/^\d{6}$/.test(code)) return setStatus("hosted-status", currentLang === "zh" ? "请填写手机号和 6 位验证码。" : "Enter your phone number and 6-digit code.", "error");
+            const button = document.getElementById("hosted-login"); button.disabled = true;
+            try {
+                const form = new FormData(); form.append("phone", phone); form.append("code", code);
+                const response = await fetch(`${HOSTED_API_BASE}/v1/auth/verify-code`, {method:"POST", body:form});
+                if (!response.ok) throw new Error(await parseError(response));
+                const data = await response.json();
+                hostedToken = data.access_token || "";
+                writeLocalSetting("hosted_access_token", hostedToken);
+                renderHostedAccount(data);
+                setStatus("hosted-status", dict().hostedLoggedIn, "success");
+            } catch (error) {
+                setStatus("hosted-status", error instanceof TypeError ? dict().hostedUnavailable : (error.message || dict().errors.generic), "error");
+            } finally { button.disabled = false; }
+        }
+
+        async function rechargeHostedAccount() {
+            const amount = Number(document.getElementById("hosted-recharge-amount").value);
+            if (!Number.isInteger(amount) || amount < 1 || amount > 1000) return setStatus("hosted-status", currentLang === "zh" ? "充值金额请输入 1 到 1000 的整数 MEO币。" : "Enter a whole number from 1 to 1000 MEO credits.", "error");
+            const button = document.getElementById("hosted-recharge"); button.disabled = true;
+            try {
+                const accountBeforeRecharge = await refreshHostedAccount(false);
+                const form = new FormData(); form.append("amount_fen", String(amount * 100));
+                const response = await fetch(`${HOSTED_API_BASE}/v1/recharge/orders`, {method:"POST", headers:hostedHeaders(), body:form});
+                if (!response.ok) throw new Error(await parseError(response));
+                const data = await response.json();
+                if (pyGate && pyGate.open_external_url) pyGate.open_external_url(data.checkout_url); else window.open(data.checkout_url, "_blank", "noopener");
+                setStatus("hosted-status", dict().hostedRechargeOpened, "success");
+                startHostedRechargePolling(accountBeforeRecharge ? accountBeforeRecharge.balance_fen : 0, amount * 100);
+            } catch (error) {
+                setStatus("hosted-status", error instanceof TypeError ? dict().hostedUnavailable : (error.message || dict().errors.generic), "error");
+            } finally { button.disabled = false; }
+        }
+
+        function showGeneratedVideo(data) {
+            generatedVideoId = data.video_id;
+            const video = document.getElementById("result-video"); video.src = `${data.video_url}?v=${Date.now()}`; video.load();
+            document.getElementById("photos-section").classList.add("hidden-section");
+            document.getElementById("action-section").classList.add("hidden-section");
+            document.getElementById("result-section").classList.add("show");
+            document.getElementById("action-name").value = actionName(selectedTemplate);
+            setStatus("generate-status", currentLang === "zh" ? "视频生成完成，请在下方预览。" : "Video generated. Preview it below.", "success");
+            document.getElementById("result-section").scrollIntoView({behavior:"smooth", block:"start"});
+        }
+
+        function wait(milliseconds) { return new Promise(resolve => window.setTimeout(resolve, milliseconds)); }
+
+        async function generateHostedVideo() {
+            const files = [1,2,3].map(index => document.getElementById(`file${index}`).files[0]).filter(Boolean);
+            if (!selectedTemplate) return setStatus("generate-status", dict().errors.action, "error");
+            if (!files.length) return setStatus("generate-status", dict().errors.photo, "error");
+            if (!hostedToken) return setStatus("generate-status", dict().hostedNeedLogin, "error");
+            if (!HOSTED_API_BASE || !hostedCatalog || !hostedCatalog.generation_enabled) return setStatus("generate-status", dict().hostedUnavailable, "error");
+            generationInProgress = true; updateGenerateButtonState(); beginProgress();
+            try {
+                const form = new FormData();
+                form.append("pet_type", document.getElementById("pet-type").value);
+                form.append("image_prompt", document.getElementById("image-prompt").value.trim());
+                form.append("video_prompt", document.getElementById("video-prompt").value.trim());
+                form.append("model_id", document.getElementById("hosted-model-select").value);
+                form.append("resolution", document.getElementById("hosted-resolution-select").value);
+                form.append("duration", document.getElementById("hosted-duration-select").value);
+                files.forEach((file, index) => form.append(`file${index + 1}`, file));
+                const start = await fetch(`${HOSTED_API_BASE}/v1/jobs`, {method:"POST", headers:hostedHeaders(), body:form});
+                if (!start.ok) throw new Error(await parseError(start));
+                const created = await start.json();
+                let result = null;
+                const deadline = Date.now() + 18 * 60 * 1000;
+                while (Date.now() < deadline) {
+                    await wait(4500);
+                    const response = await fetch(`${HOSTED_API_BASE}/v1/jobs/${encodeURIComponent(created.job_id)}`, {headers:hostedHeaders()});
+                    if (!response.ok) throw new Error(await parseError(response));
+                    result = await response.json();
+                    if (result.job_status === "succeeded") break;
+                    if (result.job_status === "refunded" || result.job_status === "failed") throw new Error(result.error_message || dict().errors.generic);
+                }
+                if (!result || result.job_status !== "succeeded" || !result.download_url) throw new Error(currentLang === "zh" ? "视频生成等待时间过长，请稍后再试。" : "Video generation took too long. Please try again later.");
+                const remoteVideo = await fetch(result.download_url);
+                if (!remoteVideo.ok) throw new Error(currentLang === "zh" ? "生成的视频下载失败，请稍后重试。" : "The generated video could not be downloaded. Please try again.");
+                const blob = await remoteVideo.blob();
+                const localForm = new FormData(); localForm.append("video", blob, "meomeo-hosted.mp4");
+                const localImport = await fetch(`${API_BASE}/api/import-hosted-video`, {method:"POST", body:localForm});
+                if (!localImport.ok) throw new Error(await parseError(localImport));
+                showGeneratedVideo(await localImport.json());
+                refreshHostedAccount(false);
+            } catch (error) {
+                const message = error instanceof TypeError ? dict().hostedUnavailable : error.message;
+                setStatus("generate-status", message || dict().errors.generic, "error");
+                refreshHostedAccount(false);
+            } finally { endProgress(); generationInProgress = false; updateGenerateButtonState(); }
+        }
+
+        function beginProgress() {
+            const messages = generationMode === "hosted" ? dict().hostedProgress : dict().progress;
+            let index = 0; setStatus("generate-status", messages[index], "info");
+            progressTimer = window.setInterval(() => { index = Math.min(index + 1, messages.length - 1); setStatus("generate-status", messages[index], "info"); }, 14000);
+        }
+        function endProgress() { if (progressTimer) window.clearInterval(progressTimer); progressTimer = null; }
+
+        async function generateVideo() {
+            if (generationMode === "hosted") return generateHostedVideo();
+            const files = [1,2,3].map(index => document.getElementById(`file${index}`).files[0]).filter(Boolean);
+            const key = document.getElementById("api-key").value.trim();
+            const providerId = document.getElementById("provider-select").value; const modelId = document.getElementById("model-select").value;
+            if (!selectedTemplate) return setStatus("generate-status", dict().errors.action, "error");
+            if (generatedVideoId || document.getElementById("result-section").classList.contains("show")) return setStatus("generate-status", dict().errors.resultLocked, "info");
+            if (generationInProgress) return;
+            if (!files.length) return setStatus("generate-status", dict().errors.photo, "error");
+            if (!key) return setStatus("generate-status", dict().errors.key, "error");
+            if (!modelId) return setStatus("generate-status", dict().errors.model, "error");
+
+            writeLocalSetting(`key_${providerId}`, key); writeLocalSetting("provider", providerId); writeLocalSetting(`model_${providerId}`, modelId);
+            const form = new FormData();
+            form.append("provider_id", providerId); form.append("model_id", modelId); form.append("api_key", key); form.append("pet_type", document.getElementById("pet-type").value);
+            form.append("image_prompt", document.getElementById("image-prompt").value.trim()); form.append("video_prompt", document.getElementById("video-prompt").value.trim()); form.append("template", selectedTemplate.id);
+            form.append("resolution", document.getElementById("resolution-select").value); form.append("duration", document.getElementById("duration-select").value);
+            files.forEach((file, index) => form.append(`file${index + 1}`, file));
+
+            generationInProgress = true; updateGenerateButtonState(); beginProgress();
+            try {
+                const response = await fetch(`${API_BASE}/api/generate`, {method:"POST", body:form});
+                if (!response.ok) throw new Error(await parseError(response));
+                showGeneratedVideo(await response.json());
+            } catch (error) {
+                const message = error instanceof TypeError ? dict().errors.network : error.message;
+                setStatus("generate-status", message || dict().errors.generic, "error");
+            } finally { endProgress(); generationInProgress = false; updateGenerateButtonState(); }
+        }
+
+        async function installDesktopPet() {
+            if (!generatedVideoId) return;
+            const button = document.getElementById("install-button"); button.disabled = true; setStatus("install-status", dict().installing, "info");
+            const form = new FormData(); form.append("video_id", generatedVideoId); form.append("template", selectedTemplate.id); form.append("template_name", document.getElementById("action-name").value.trim());
+            try {
+                const response = await fetch(`${API_BASE}/api/convert`, {method:"POST", body:form});
+                if (!response.ok) throw new Error(await parseError(response));
+                const data = await response.json();
+                const link = document.getElementById("download-link"); link.href = data.zip_url; link.classList.add("download-link");
+                if (pyGate && pyGate.sync_action_from_url) {
+                    pyGate.sync_action_from_url(data.zip_url, data.action_id, data.action_name, success => setStatus("install-status", success ? dict().installed : dict().installFailed, success ? "success" : "error"));
+                } else {
+                    link.style.display = "inline-block"; setStatus("install-status", dict().desktopOnly, "info");
+                }
+            } catch (error) { setStatus("install-status", error instanceof TypeError ? dict().errors.network : (error.message || dict().errors.generic), "error"); }
+            finally { button.disabled = false; }
+        }
+
+        function returnToCreation() {
+            document.getElementById("result-section").classList.remove("show");
+            document.getElementById("photos-section").classList.remove("hidden-section");
+            document.getElementById("action-section").classList.remove("hidden-section");
+            generatedVideoId = "";
+            const video = document.getElementById("result-video");
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+            clearStatus("install-status");
+            clearStatus("generate-status");
+            updateGenerateButtonState();
+            document.getElementById("action-section").scrollIntoView({behavior:"smooth", block:"start"});
+        }
+
+        function openProviderLink(event) {
+            if (!pyGate || !pyGate.open_external_url) return;
+            event.preventDefault();
+            pyGate.open_external_url(event.currentTarget.href);
+        }
+
+        function initBridge() {
+            if (window.qt && window.QWebChannel) {
+                new QWebChannel(qt.webChannelTransport, channel => { pyGate = channel.objects.pyobj; loadMascotSettings(); });
+            }
+        }
+        function startDesktopPetFromHome() {
+            if (!pyGate || !pyGate.start_desktop_pet) return setStatus("start-mascot-status", dict().startMascotDesktopOnly, "error");
+            const button = document.getElementById("start-mascot-home");
+            button.disabled = true;
+            pyGate.start_desktop_pet(success => {
+                button.disabled = false;
+                setStatus("start-mascot-status", success ? dict().startMascotStarted : dict().startMascotFailed, success ? "success" : "error");
+            });
+        }
+        function loadMascotSettings() {
+            if (!pyGate || !pyGate.get_mascot_settings) return;
+            pyGate.get_mascot_settings(raw => { try { const data = JSON.parse(raw); document.getElementById("mascot-scale").value = String(data.scale || 1); document.getElementById("walk-speed").value = data.walk_speed || 2; document.getElementById("run-speed").value = data.run_speed || 4; } catch (_) {} });
+        }
+        function saveMascotSettings() {
+            if (!pyGate || !pyGate.update_mascot_settings) return setText("mascot-status", dict().desktopOnly);
+            const payload = {scale:Number(document.getElementById("mascot-scale").value), walk_speed:Number(document.getElementById("walk-speed").value), walk_dur:2, run_speed:Number(document.getElementById("run-speed").value), run_dur:1, custom_actions:[]};
+            pyGate.update_mascot_settings(JSON.stringify(payload), ok => setText("mascot-status", ok ? dict().mascotSaved : dict().errors.generic));
+        }
+
+        document.getElementById("language-button").addEventListener("click", () => { currentLang = currentLang === "zh" ? "en" : "zh"; writeLocalSetting("lang", currentLang); applyLanguage(); updatePrompts(); });
+        document.getElementById("byok-mode-button").addEventListener("click", () => { generationMode = "byok"; writeLocalSetting("generation_mode", generationMode); clearStatus("generate-status"); applyGenerationModeUI(); });
+        document.getElementById("hosted-mode-button").addEventListener("click", () => { generationMode = "hosted"; writeLocalSetting("generation_mode", generationMode); clearStatus("generate-status"); applyGenerationModeUI(); loadHostedCatalog(); });
+        document.getElementById("pet-type").addEventListener("change", () => { renderActions(true); if (document.getElementById("action-library-dialog").open) { renderActionLibraryList(); resetActionEditor(); } });
+        document.getElementById("action-select").addEventListener("change", updatePrompts);
+        document.getElementById("provider-select").addEventListener("change", () => { const previous = document.getElementById("provider-select").dataset.previous; if (previous) writeLocalSetting(`key_${previous}`, document.getElementById("api-key").value.trim()); document.getElementById("provider-select").dataset.previous = document.getElementById("provider-select").value; renderModels(); });
+        document.getElementById("model-select").addEventListener("change", event => { writeLocalSetting(`model_${document.getElementById("provider-select").value}`, event.target.value); renderModels(); });
+        document.getElementById("resolution-select").addEventListener("change", event => { const provider = document.getElementById("provider-select").value; const model = document.getElementById("model-select").value; writeLocalSetting(`resolution_${provider}_${model}`, event.target.value); });
+        document.getElementById("duration-select").addEventListener("change", event => { const provider = document.getElementById("provider-select").value; const model = document.getElementById("model-select").value; writeLocalSetting(`duration_${provider}_${model}`, event.target.value); });
+        document.getElementById("api-key").addEventListener("change", event => writeLocalSetting(`key_${document.getElementById("provider-select").value}`, event.target.value.trim()));
+        document.getElementById("hosted-model-select").addEventListener("change", event => { writeLocalSetting("hosted_model", event.target.value); renderHostedCatalog(); });
+        document.getElementById("hosted-resolution-select").addEventListener("change", event => { const model = document.getElementById("hosted-model-select").value; writeLocalSetting(`hosted_resolution_${model}`, event.target.value); renderHostedCatalog(); });
+        document.getElementById("hosted-duration-select").addEventListener("change", event => { const model = document.getElementById("hosted-model-select").value; writeLocalSetting(`hosted_duration_${model}`, event.target.value); renderHostedCatalog(); });
+        document.getElementById("key-toggle").addEventListener("click", () => { const input = document.getElementById("api-key"); input.type = input.type === "password" ? "text" : "password"; setText("key-toggle", input.type === "password" ? dict().show : dict().hide); });
+        document.getElementById("hosted-send-code").addEventListener("click", sendHostedCode);
+        document.getElementById("hosted-login").addEventListener("click", loginHostedAccount);
+        document.getElementById("hosted-recharge").addEventListener("click", rechargeHostedAccount);
+        document.getElementById("hosted-balance-refresh").addEventListener("click", refreshHostedBalanceManually);
+        window.addEventListener("focus", () => { if (generationMode === "hosted" && hostedToken) refreshHostedAccount(false); });
+        document.addEventListener("visibilitychange", () => { if (!document.hidden && generationMode === "hosted" && hostedToken) refreshHostedAccount(false); });
+        document.getElementById("start-mascot-home").addEventListener("click", startDesktopPetFromHome);
+        document.getElementById("volcengine-key-guide").addEventListener("click", openProviderLink);
+        document.getElementById("minimax-key-guide").addEventListener("click", openProviderLink);
+        [1,2,3].forEach(index => document.getElementById(`file${index}`).addEventListener("change", event => handlePhoto(event.target, `preview${index}`)));
+        document.getElementById("manage-actions").addEventListener("click", () => openActionLibrary());
+        document.getElementById("save-prompt-action").addEventListener("click", () => openActionLibrary({image_prompt:document.getElementById("image-prompt").value.trim(), video_prompt:document.getElementById("video-prompt").value.trim()}));
+        document.getElementById("action-dialog-close").addEventListener("click", () => document.getElementById("action-library-dialog").close());
+        document.getElementById("action-editor-new").addEventListener("click", () => resetActionEditor());
+        document.getElementById("action-editor-form").addEventListener("submit", saveActionLibraryItem);
+        document.getElementById("generate-button").addEventListener("click", generateVideo);
+        document.getElementById("install-button").addEventListener("click", installDesktopPet);
+        document.getElementById("result-back").addEventListener("click", returnToCreation);
+        document.getElementById("mascot-save").addEventListener("click", saveMascotSettings);
+
+        applyLanguage(); loadProviders(); initBridge(); loadActionLibrary(); if (generationMode === "hosted") loadHostedCatalog();
+    </script>
+</body>
+</html>

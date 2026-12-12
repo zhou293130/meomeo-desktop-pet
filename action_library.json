@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "legacy_cat_actions_restored": true,
+  "actions": [
+    {
+      "id": "cat_breathe",
+      "species": "cat",
+      "name_zh": "呼吸眨眼",
+      "name_en": "Breathe & Blink",
+      "image_prompt_zh": "{pet}端正坐在纯白背景中央，全身、耳朵和尾巴清楚可见，安静看向镜头。",
+      "video_prompt_zh": "固定相机。{pet}保持原地坐姿，胸腹随呼吸轻微起伏，缓慢自然眨眼，耳朵偶尔轻动，最后回到最初坐姿。",
+      "image_prompt_en": "The {pet} sits centered on a plain white background with its full body, ears, and tail visible, calmly facing the camera.",
+      "video_prompt_en": "Fixed camera. The {pet} stays seated in place, breathes gently, blinks naturally, gives an occasional ear twitch, and returns to the starting pose."
+    },
+    {
+      "id": "cat_look_around",
+      "species": "cat",
+      "name_zh": "左看右看",
+      "name_en": "Look Around",
+      "image_prompt_zh": "{pet}端正坐在纯白背景中央，身体不偏移，头部朝向前方。",
+      "video_prompt_zh": "固定相机。{pet}先慢慢看向左侧，停顿一下，再看向右侧；只有头、耳朵和尾巴有细微动作，身体保持坐稳并回到正前方。",
+      "image_prompt_en": "The {pet} sits centered on a plain white background with its body still and head facing forward.",
+      "video_prompt_en": "Fixed camera. The {pet} slowly looks left, pauses, then looks right. Only the head, ears, and tail move subtly; the body stays seated and returns to facing forward."
+    },
+    {
+      "id": "cat_nap",
+      "species": "cat",
+      "name_zh": "趴下打盹",
+      "name_en": "Take a Cat Nap",
+      "image_prompt_zh": "{pet}胸腹贴地趴下，下巴轻放在前爪上，完整身体位于纯白背景中央，眼睛微闭。",
+      "video_prompt_zh": "固定相机。{pet}慢慢闭眼打盹，身体随平缓呼吸轻微起伏，耳朵偶尔轻弹，始终保持原地趴卧姿势。",
+      "image_prompt_en": "The {pet} lies chest-down with its chin lightly on its front paws, full body centered on a plain white background and eyes half closed.",
+      "video_prompt_en": "Fixed camera. The {pet} slowly naps with gentle breathing and an occasional ear twitch, keeping the same relaxed lying pose."
+    },
+    {
+      "id": "cat_stretch",
+      "species": "cat",
+      "name_zh": "猫咪伸懒腰",
+      "name_en": "Cat Stretch",
+      "image_prompt_zh": "{pet}四脚着地，前半身自然压低，前爪向前伸展，后半身微微抬高，身体完整可见。",
+      "video_prompt_zh": "固定相机。{pet}做一次缓慢自然的伸懒腰：前爪向前伸、背部舒展、尾巴放松，随后回到最初稳定站姿。",
+      "image_prompt_en": "The {pet} stands on all fours with its front body naturally lowered, front paws extended, hips slightly raised, and full body visible.",
+      "video_prompt_en": "Fixed camera. The {pet} performs one slow natural stretch: reaches its front paws forward, lengthens its back, keeps the tail relaxed, then returns to the original steady stance."
+    },
+    {
+      "id": "cat_groom_paw",
+      "species": "cat",
+      "name_zh": "舔爪洗脸",
+      "name_en": "Groom a Paw",
+      "image_prompt_zh": "{pet}端正坐着，一只前爪轻抬靠近嘴边，另一只前爪稳稳支撑身体。",
+      "video_prompt_zh": "固定相机。{pet}轻轻舔舐抬起的前爪两三下，再用前爪慢慢擦过一侧脸颊，随后把爪子放回原位并坐好。",
+      "image_prompt_en": "The {pet} sits upright with one front paw gently raised near its mouth while the other paw supports the body.",
+      "video_prompt_en": "Fixed camera. The {pet} gently licks the raised paw two or three times, slowly wipes one cheek with it, then puts the paw down and returns to a neat sit."
+    },
+    {
+      "id": "cat_knead",
+      "species": "cat",
+      "name_zh": "猫咪踩奶",
+      "name_en": "Cat Kneading",
+      "image_prompt_zh": "{pet}趴在纯白背景的柔软小垫子上，两只前爪放在身前，身体完整可见。",
+      "video_prompt_zh": "固定相机。{pet}闭着眼，用两只前爪有节奏地交替轻压小垫子，肩膀随动作轻微起伏，尾巴放松，动作首尾自然衔接。",
+      "image_prompt_en": "The {pet} lies on a small soft cushion against a plain white background with both front paws in front and the full body visible.",
+      "video_prompt_en": "Fixed camera. With eyes gently closed, the {pet} rhythmically presses the cushion with alternating front paws. The shoulders move slightly, the tail stays relaxed, and the motion loops naturally."
+    },
+    {
+      "id": "cat_loaf",
+      "species": "cat",
+      "name_zh": "猫咪揣手",
+      "name_en": "Cat Loaf",
+      "image_prompt_zh": "{pet}把四肢收在身体下方，呈圆润揣手姿势，完整身体位于纯白背景中央。",
+      "video_prompt_zh": "固定相机。{pet}保持揣手姿势，只做平缓呼吸、自然眨眼和一次细微耳朵转动，动作克制并回到起始状态。",
+      "image_prompt_en": "The {pet} tucks all legs under its body in a rounded loaf pose, full body centered on a plain white background.",
+      "video_prompt_en": "Fixed camera. The {pet} holds the loaf pose with only calm breathing, natural blinking, and one subtle ear turn, then returns to the starting state."
+    },
+    {
+      "id": "cat_screen_rub",
+      "species": "cat",
+      "name_zh": "蹭屏幕",
+      "name_en": "Rub the Screen",
+      "image_prompt_zh": "{pet}站在纯白背景中央偏下方，头部轻轻偏向一侧，完整身体不被裁切。",
+      "video_prompt_zh": "固定相机。{pet}用一侧脸颊和下巴轻轻向前蹭一下画面边缘，再抬头看向镜头；不要出现人手、道具或新动物。",
+      "image_prompt_en": "The {pet} stands in the lower center on a plain white background with its head slightly turned and full body uncropped.",
+      "video_prompt_en": "Fixed camera. The {pet} gently rubs one cheek and its chin forward against the screen edge once, then looks up at the camera. Do not add hands, props, or other animals."
+    },
+    {
+      "id": "cat_walk",
+      "species": "cat",
+      "name_zh": "猫咪原地漫步",
+      "name_en": "Cat Walk in Place",
+      "image_prompt_zh": "{pet}以完整侧面四脚站立，背线自然，身体完整位于纯白背景中央。",
+      "video_prompt_zh": "固定相机。{pet}以自然猫步在原地缓慢行走，四脚协调交替，尾巴轻摆，身体中心不左右位移，最后回到最初站姿。",
+      "image_prompt_en": "The {pet} stands in a full side view on all fours with a natural back line, body fully centered on a plain white background.",
+      "video_prompt_en": "Fixed camera. The {pet} walks slowly in place with a natural feline gait, coordinated paws, and a gently moving tail. Keep the body centered and return to the starting stance."
+    },
+    {
+      "id": "dog_breathe",
+      "species": "dog",
+      "name_zh": "安静呼吸",
+      "name_en": "Calm Breathing",
+      "image_prompt_zh": "狗狗自然坐在后腿上，前腿直立支撑，完整身体、耳朵和尾巴位于纯白背景中央，嘴巴放松闭合。",
+      "video_prompt_zh": "固定相机。狗狗保持稳定坐姿，胸口随呼吸轻微起伏，自然眨眼，耳朵偶尔朝声音方向转动，最后回到最初坐姿。",
+      "image_prompt_en": "The dog sits naturally on its haunches with straight front legs, full body, ears, and tail centered on a plain white background, mouth relaxed and closed.",
+      "video_prompt_en": "Fixed camera. The dog holds a steady sit with gentle chest breathing, natural blinking, and occasional ear turns toward a sound, then returns to the starting pose."
+    },
+    {
+      "id": "dog_sniff",
+      "species": "dog",
+      "name_zh": "低头嗅闻",
+      "name_en": "Explore by Sniffing",
+      "image_prompt_zh": "狗狗四脚稳稳站立，头部自然低下，鼻尖接近地面，完整侧身位于纯白背景中央。",
+      "video_prompt_zh": "固定相机。狗狗用鼻子沿地面轻轻左右嗅闻，缓慢迈两三小步，耳朵随注意方向转动；身体不离开画面，最后回到起始站位。",
+      "image_prompt_en": "The dog stands firmly on all fours in full side view, with its head naturally lowered and nose close to the ground, centered on a plain white background.",
+      "video_prompt_en": "Fixed camera. The dog gently sniffs left and right along the ground and takes two or three slow small steps, turning its ears toward points of interest. Keep it in frame and return to the starting stance."
+    },
+    {
+      "id": "dog_head_tilt",
+      "species": "dog",
+      "name_zh": "歪头倾听",
+      "name_en": "Head Tilt & Listen",
+      "image_prompt_zh": "狗狗端正坐在纯白背景中央，鼻尖朝向镜头，两只耳朵和完整上半身清楚可见。",
+      "video_prompt_zh": "固定相机。狗狗像听到熟悉声音一样先转动耳朵，再把头自然歪向一侧，停顿后回到正中；身体保持稳定，不做夸张表情。",
+      "image_prompt_en": "The dog sits upright centered on a plain white background, nose toward the camera, with both ears and its full upper body clearly visible.",
+      "video_prompt_en": "Fixed camera. As if hearing a familiar sound, the dog turns its ears first, naturally tilts its head to one side, pauses, then returns to center. Keep the body steady and avoid exaggerated expressions."
+    },
+    {
+      "id": "dog_relaxed_tail_wag",
+      "species": "dog",
+      "name_zh": "平静摇尾巴",
+      "name_en": "Relaxed Tail Wag",
+      "image_prompt_zh": "狗狗四脚自然站立，完整身体和尾巴位于纯白背景中央，表情放松，耳朵保持自然位置。",
+      "video_prompt_zh": "固定相机。狗狗以平缓、左右均匀的节奏轻轻摇尾巴，身体只微微跟随；保持放松站姿，最后回到最初尾巴位置。",
+      "image_prompt_en": "The dog stands naturally on all fours with its full body and tail centered on a plain white background, relaxed expression and ears in a natural position.",
+      "video_prompt_en": "Fixed camera. The dog gently wags its tail at a calm, even side-to-side rhythm, with only a slight body response. Keep the relaxed stance and return the tail to its starting position."
+    },
+    {
+      "id": "dog_play_bow",
+      "species": "dog",
+      "name_zh": "邀请玩耍",
+      "name_en": "Play Bow",
+      "image_prompt_zh": "狗狗四脚着地，前腿向前伸直、胸口自然降低、臀部抬高，尾巴完整可见，身体位于纯白背景中央。",
+      "video_prompt_zh": "固定相机。狗狗完成一次自然的玩耍邀请姿势：前腿轻轻踏地，尾巴放松摇动，然后抬起身体并回到最初站姿；动作友好克制。",
+      "image_prompt_en": "The dog stands on all fours centered on a plain white background, with straight front legs extended forward, chest naturally lowered, hips raised, and full tail visible.",
+      "video_prompt_en": "Fixed camera. The dog performs one natural play bow: lightly paws the ground with its front feet, gives a relaxed tail wag, rises, and returns to the starting stance. Keep the motion friendly and restrained."
+    },
+    {
+      "id": "dog_shake_off",
+      "species": "dog",
+      "name_zh": "抖抖毛发",
+      "name_en": "Shake Off",
+      "image_prompt_zh": "狗狗四脚稳稳站立，全身完整位于纯白背景中央，头部朝向前方，地面干净无道具。",
+      "video_prompt_zh": "固定相机。狗狗从头部开始快速但自然地抖一次身体，毛发和耳朵随之摆动，四脚始终站稳，结束后恢复端正站姿。",
+      "image_prompt_en": "The dog stands firmly on all fours with its full body centered on a plain white background, head facing forward and a clean floor without props.",
+      "video_prompt_en": "Fixed camera. The dog gives one quick but natural whole-body shake starting at the head; coat and ears move with it while all four paws remain planted, then it returns to a steady stance."
+    },
+    {
+      "id": "dog_stretch",
+      "species": "dog",
+      "name_zh": "前爪伸展",
+      "name_en": "Front-Paw Stretch",
+      "image_prompt_zh": "狗狗四脚着地，前腿向前伸直、胸口降低、臀部自然抬高，身体完整位于纯白背景中央。",
+      "video_prompt_zh": "固定相机。狗狗做一次舒展身体的前爪伸展，背部拉长，随后向前迈半步拉伸后腿，最后恢复自然四脚站姿。",
+      "image_prompt_en": "The dog stands on all fours with front legs extended forward, chest lowered, hips naturally raised, and full body centered on a plain white background.",
+      "video_prompt_en": "Fixed camera. The dog performs one front-paw stretch that lengthens the back, then steps half a pace forward to stretch the hind legs and returns to a natural four-paw stance."
+    },
+    {
+      "id": "dog_toy_offer",
+      "species": "dog",
+      "name_zh": "叼玩具示意",
+      "name_en": "Offer a Toy",
+      "image_prompt_zh": "狗狗面向镜头站立，嘴里轻轻叼着一个小布球或软玩具，完整身体和尾巴位于纯白背景中央。",
+      "video_prompt_zh": "固定相机。狗狗叼着自己的小玩具向前迈两步，在画面中央轻放下玩具，然后后退半步、抬头等待；不要出现人手或额外动物。",
+      "image_prompt_en": "The dog faces the camera holding a small soft ball or toy gently in its mouth, with full body and tail centered on a plain white background.",
+      "video_prompt_en": "Fixed camera. The dog takes two small steps forward with its own toy, gently places it in the center, steps back half a pace, and looks up expectantly. Do not add hands or other animals."
+    },
+    {
+      "id": "dog_rest",
+      "species": "dog",
+      "name_zh": "趴卧休息",
+      "name_en": "Rest on Paws",
+      "image_prompt_zh": "狗狗胸腹贴地趴卧，下巴自然放在两只前爪之间，完整身体位于纯白背景中央，神情放松。",
+      "video_prompt_zh": "固定相机。狗狗安静趴卧，胸口随平缓呼吸起伏，偶尔眨眼或轻动一只耳朵，始终保持放松并回到起始姿势。",
+      "image_prompt_en": "The dog lies chest-down with its chin naturally between both front paws, full body centered on a plain white background with a relaxed expression.",
+      "video_prompt_en": "Fixed camera. The dog rests quietly with gentle chest breathing, an occasional blink or one small ear twitch, keeps the relaxed pose, and returns to the starting state."
+    },
+    {
+      "id": "dog_walk",
+      "species": "dog",
+      "name_zh": "狗狗原地漫步",
+      "name_en": "Dog Walk in Place",
+      "image_prompt_zh": "狗狗以完整侧面四脚站立，背线自然，头部朝向前方，身体完整位于纯白背景中央。",
+      "video_prompt_zh": "固定相机。狗狗以自然犬类步态在原地慢走，对角腿协调交替，背部轻微起伏，尾巴自然放松，身体中心不左右位移。",
+      "image_prompt_en": "The dog stands in full side view on all fours with a natural back line and head facing forward, full body centered on a plain white background.",
+      "video_prompt_en": "Fixed camera. The dog walks slowly in place with a natural canine gait and coordinated diagonal legs, subtle back movement, and a relaxed tail. Keep the body centered without side-to-side travel."
+    },
+    {
+      "id": "other_breathe",
+      "species": "other",
+      "name_zh": "安静呼吸",
+      "name_en": "Breathe & Blink",
+      "image_prompt_zh": "{pet}在纯白背景中央保持自然、完整的安静姿势，外观清楚可见。",
+      "video_prompt_zh": "固定相机。{pet}保持原地姿势，做轻微自然呼吸和眨眼或小幅度观察动作，首尾回到同一姿势。",
+      "image_prompt_en": "The {pet} holds a natural, complete, calm pose centered on a plain white background with its appearance clearly visible.",
+      "video_prompt_en": "Fixed camera. The {pet} stays in place with gentle natural breathing and blinking or a small observing movement, returning to the same starting pose."
+    },
+    {
+      "id": "other_look",
+      "species": "other",
+      "name_zh": "好奇张望",
+      "name_en": "Curious Look",
+      "image_prompt_zh": "{pet}完整位于纯白背景中央，面向前方，姿势稳定。",
+      "video_prompt_zh": "固定相机。{pet}轻轻转向一侧观察，停顿后回到前方；保持身体稳定，不添加道具、文字或其他动物。",
+      "image_prompt_en": "The {pet} is fully visible, centered on a plain white background, facing forward in a stable pose.",
+      "video_prompt_en": "Fixed camera. The {pet} gently turns to observe one side, pauses, then returns to facing forward. Keep the body stable and do not add props, text, or other animals."
+    },
+    {
+      "id": "other_rest",
+      "species": "other",
+      "name_zh": "原地休息",
+      "name_en": "Rest in Place",
+      "image_prompt_zh": "{pet}在纯白背景中央保持舒适、完整的休息姿势。",
+      "video_prompt_zh": "固定相机。{pet}原地放松休息，只保留自然呼吸和极轻微的头部或耳朵动作，首尾姿势一致。",
+      "image_prompt_en": "The {pet} holds a comfortable, complete resting pose centered on a plain white background.",
+      "video_prompt_en": "Fixed camera. The {pet} rests in place with only natural breathing and a very small head or ear movement, ending in the same pose it began."
+    },
+    {
+      "id": "cat_side_groom",
+      "species": "cat",
+      "name_zh": "侧身舔毛",
+      "name_en": "侧身舔毛",
+      "image_prompt_zh": "猫咪呈全身侧坐姿，脊背微微弯曲，低下头凑近自己的后背和大腿，尾巴软软地摊在地上。",
+      "video_prompt_zh": "猫咪弯下腰和脖子，用舌头一下一下非常专注地舔舐和梳理自己后背以及大腿侧面的毛发，尾巴在地上微卷。",
+      "image_prompt_en": "猫咪呈全身侧坐姿，脊背微微弯曲，低下头凑近自己的后背和大腿，尾巴软软地摊在地上。",
+      "video_prompt_en": "猫咪弯下腰和脖子，用舌头一下一下非常专注地舔舐和梳理自己后背以及大腿侧面的毛发，尾巴在地上微卷。"
+    },
+    {
+      "id": "cat_yawn_stretch",
+      "species": "cat",
+      "name_zh": "打哈欠伸懒腰",
+      "name_en": "打哈欠伸懒腰",
+      "image_prompt_zh": "猫咪前半身尽量向前平伸贴地，后半身和臀部高高崛起拉伸，后腿伸直，呈伸懒腰姿态。",
+      "video_prompt_zh": "猫咪保持拉伸姿势伸完懒腰后，收回身体坐正，张大嘴巴打了一个舒适的哈欠，闭眼并露出小舌头。",
+      "image_prompt_en": "猫咪前半身尽量向前平伸贴地，后半身和臀部高高崛起拉伸，后腿伸直，呈伸懒腰姿态。",
+      "video_prompt_en": "猫咪保持拉伸姿势伸完懒腰后，收回身体坐正，张大嘴巴打了一个舒适的哈欠，闭眼并露出小舌头。"
+    },
+    {
+      "id": "cat_leg_groom",
+      "species": "cat",
+      "name_zh": "弹贝斯",
+      "name_en": "弹贝斯",
+      "image_prompt_zh": "猫咪呈全身坐姿，身体重心稍微向一侧倾斜，用前爪支地，一只后腿竖得极高直冲上方，脚掌朝上。",
+      "video_prompt_zh": "猫咪低头张嘴，非常专注地用舌头舔舐这只高高举起的后腿的大腿内侧和根部毛发。",
+      "image_prompt_en": "猫咪呈全身坐姿，身体重心稍微向一侧倾斜，用前爪支地，一只后腿竖得极高直冲上方，脚掌朝上。",
+      "video_prompt_en": "猫咪低头张嘴，非常专注地用舌头舔舐这只高高举起的后腿的大腿内侧和根部毛发。"
+    },
+    {
+      "id": "cat_face_cover_sleep",
+      "species": "cat",
+      "name_zh": "捂脸睡",
+      "name_en": "捂脸睡",
+      "image_prompt_zh": "猫咪呈四脚朝天仰卧的松弛状态（微弯C型），两只前爪自然地卷缩搭在面部和眼睛上方。",
+      "video_prompt_zh": "猫咪保持捂脸睡的姿势，肚子随着平缓的呼吸有规律地轻轻起伏，尾巴软软摊开。",
+      "image_prompt_en": "猫咪呈四脚朝天仰卧的松弛状态（微弯C型），两只前爪自然地卷缩搭在面部和眼睛上方。",
+      "video_prompt_en": "猫咪保持捂脸睡的姿势，肚子随着平缓的呼吸有规律地轻轻起伏，尾巴软软摊开。"
+    },
+    {
+      "id": "cat_bury",
+      "species": "cat",
+      "name_zh": "埋粑粑",
+      "name_en": "埋粑粑",
+      "image_prompt_zh": "猫咪转过身背对镜头，身体微蹲，撅着屁股，一只前爪伸出准备刨地。",
+      "video_prompt_zh": "猫咪用一侧前爪朝自己身体方向反复刨土，左右交替进行，刨完后，回过头用鼻子凑近刨地处闻一闻。",
+      "image_prompt_en": "猫咪转过身背对镜头，身体微蹲，撅着屁股，一只前爪伸出准备刨地。",
+      "video_prompt_en": "猫咪用一侧前爪朝自己身体方向反复刨土，左右交替进行，刨完后，回过头用鼻子凑近刨地处闻一闻。"
+    },
+    {
+      "id": "cat_box",
+      "species": "cat",
+      "name_zh": "钻纸箱",
+      "name_en": "钻纸箱",
+      "image_prompt_zh": "猫咪端坐在一个开口朝上、高度偏矮的浅牛皮纸箱内部，从上方露出整颗脑袋、前胸和并拢的两只前肢。",
+      "video_prompt_zh": "纸箱和背景保持完全静止，猫咪乖巧地坐在纸箱里看着镜头，小脑袋平缓地向左侧歪一下，接着向右侧偏一下观察。",
+      "image_prompt_en": "猫咪端坐在一个开口朝上、高度偏矮的浅牛皮纸箱内部，从上方露出整颗脑袋、前胸和并拢的两只前肢。",
+      "video_prompt_en": "纸箱和背景保持完全静止，猫咪乖巧地坐在纸箱里看着镜头，小脑袋平缓地向左侧歪一下，接着向右侧偏一下观察。"
+    },
+    {
+      "id": "cat_scruff_carry",
+      "species": "cat",
+      "name_zh": "被拎脖子移动",
+      "name_en": "被拎脖子移动",
+      "image_prompt_zh": "猫咪呈现悬空被拎起的状态，后脖颈的皮被提着悬挂在半空，四肢自然向内收拢蜷缩，身体放松垂挂，尾巴微卷。",
+      "video_prompt_zh": "猫咪悬挂在半空中，身体随着被拎起移动的动作在空中缓缓地、小幅度左右摇晃晃荡，大眼睛滴溜溜转，爪子偶尔动一下。",
+      "image_prompt_en": "猫咪呈现悬空被拎起的状态，后脖颈的皮被提着悬挂在半空，四肢自然向内收拢蜷缩，身体放松垂挂，尾巴微卷。",
+      "video_prompt_en": "猫咪悬挂在半空中，身体随着被拎起移动的动作在空中缓缓地、小幅度左右摇晃晃荡，大眼睛滴溜溜转，爪子偶尔动一下。"
+    },
+    {
+      "id": "cat_creep",
+      "species": "cat",
+      "name_zh": "潜行",
+      "name_en": "潜行",
+      "image_prompt_zh": "猫咪将身体和腹部压得极低，贴近地面，四肢低矮微弯，尾巴低垂，眼神死死锁定前方。",
+      "video_prompt_zh": "保持相机完全静止。猫咪以跑步机方式在原地以极低矮匍匐的姿态缓慢挪动潜行，身体中心在水平方向不发生位移。",
+      "image_prompt_en": "猫咪将身体和腹部压得极低，贴近地面，四肢低矮微弯，尾巴低垂，眼神死死锁定前方。",
+      "video_prompt_en": "保持相机完全静止。猫咪以跑步机方式在原地以极低矮匍匐的姿态缓慢挪动潜行，身体中心在水平方向不发生位移。"
+    },
+    {
+      "id": "cat_zoomies",
+      "species": "cat",
+      "name_zh": "突然疯跑",
+      "name_en": "突然疯跑",
+      "image_prompt_zh": "猫咪侧身站立，肌肉紧绷，眼神兴奋，做出准备向前冲刺的跑姿。",
+      "video_prompt_zh": "猫咪在画面中兴奋地左右跑酷冲刺，快速抓地停下并折返奔跑，动作极其敏捷。",
+      "image_prompt_en": "猫咪侧身站立，肌肉紧绷，眼神兴奋，做出准备向前冲刺的跑姿。",
+      "video_prompt_en": "猫咪在画面中兴奋地左右跑酷冲刺，快速抓地停下并折返奔跑，动作极其敏捷。"
+    },
+    {
+      "id": "cat_peek",
+      "species": "cat",
+      "name_zh": "暗中观察",
+      "name_en": "暗中观察",
+      "image_prompt_zh": "画面底边缘露出一颗猫咪的小脑袋，两只竖立的耳朵，一双圆滚滚的大眼睛好奇地看向上方，身体隐藏在底边缘下方。",
+      "video_prompt_zh": "猫咪保持藏匿状态，耳朵不时抖动，一双大眼睛好奇地左右转动张望，偶尔把头往下缩一下又探上来。",
+      "image_prompt_en": "画面底边缘露出一颗猫咪的小脑袋，两只竖立的耳朵，一双圆滚滚的大眼睛好奇地看向上方，身体隐藏在底边缘下方。",
+      "video_prompt_en": "猫咪保持藏匿状态，耳朵不时抖动，一双大眼睛好奇地左右转动张望，偶尔把头往下缩一下又探上来。"
+    },
+    {
+      "id": "cat_wiggle",
+      "species": "cat",
+      "name_zh": "扭屁股",
+      "name_en": "扭屁股",
+      "image_prompt_zh": "猫咪前半身和前脚完全趴平紧贴地面，后半身和臀部崛起抬高，后腿蓄力，眼神死死锁定前方。",
+      "video_prompt_zh": "猫咪保持前半身贴地，只有后半身和臀部在地面上高频地左右扭动晃动（捕猎蓄力），尾巴尖轻轻抽动。",
+      "image_prompt_en": "猫咪前半身和前脚完全趴平紧贴地面，后半身和臀部崛起抬高，后腿蓄力，眼神死死锁定前方。",
+      "video_prompt_en": "猫咪保持前半身贴地，只有后半身和臀部在地面上高频地左右扭动晃动（捕猎蓄力），尾巴尖轻轻抽动。"
+    },
+    {
+      "id": "cat_sniff_camera",
+      "species": "cat",
+      "name_zh": "闻镜头",
+      "name_en": "闻镜头",
+      "image_prompt_zh": "猫咪的面部和粉嫩的鼻子贴近镜头正前方，大眼睛睁圆直视前方。",
+      "video_prompt_zh": "猫咪探出鼻子靠近镜头闻嗅，鼻子快速收缩耸动，胡须抖动，口部保持闭合，最后歪头轻轻打个喷嚏。",
+      "image_prompt_en": "猫咪的面部和粉嫩的鼻子贴近镜头正前方，大眼睛睁圆直视前方。",
+      "video_prompt_en": "猫咪探出鼻子靠近镜头闻嗅，鼻子快速收缩耸动，胡须抖动，口部保持闭合，最后歪头轻轻打个喷嚏。"
+    },
+    {
+      "id": "cat_keyboard",
+      "species": "cat",
+      "name_zh": "敲键盘",
+      "name_en": "敲键盘",
+      "image_prompt_zh": "猫咪全身坐在地上，前半身立起，身前放着一块玩具小键盘，两只前爪抬起悬在键盘上方。",
+      "video_prompt_zh": "猫咪立起上半身，两只前爪快速、交替拍打着身前的键盘按键，表情神气专注。",
+      "image_prompt_en": "猫咪全身坐在地上，前半身立起，身前放着一块玩具小键盘，两只前爪抬起悬在键盘上方。",
+      "video_prompt_en": "猫咪立起上半身，两只前爪快速、交替拍打着身前的键盘按键，表情神气专注。"
+    },
+    {
+      "id": "cat_think",
+      "species": "cat",
+      "name_zh": "歪头沉思",
+      "name_en": "歪头沉思",
+      "image_prompt_zh": "猫咪呈全身坐姿，端正地坐在白底中央，小脑袋歪向一侧，眼神严肃。",
+      "video_prompt_zh": "猫咪保持坐姿，小脑袋向右侧倾斜歪着，眼神专注地盯着前方陷入沉思，耳朵偶尔轻轻抖动。",
+      "image_prompt_en": "猫咪呈全身坐姿，端正地坐在白底中央，小脑袋歪向一侧，眼神严肃。",
+      "video_prompt_en": "猫咪保持坐姿，小脑袋向右侧倾斜歪着，眼神专注地盯着前方陷入沉思，耳朵偶尔轻轻抖动。"
+    },
+    {
+      "id": "cat_roll",
+      "species": "cat",
+      "name_zh": "打滚",
+      "name_en": "打滚",
+      "image_prompt_zh": "猫咪四脚朝天平躺在地上，露出毛茸茸的大肚皮，四肢自然弯曲蜷缩。",
+      "video_prompt_zh": "猫咪在地上欢快地左右翻滚，四只小爪子在空中开心地挥舞撒娇。",
+      "image_prompt_en": "猫咪四脚朝天平躺在地上，露出毛茸茸的大肚皮，四肢自然弯曲蜷缩。",
+      "video_prompt_en": "猫咪在地上欢快地左右翻滚，四只小爪子在空中开心地挥舞撒娇。"
+    },
+    {
+      "id": "cat_meow",
+      "species": "cat",
+      "name_zh": "喵喵叫",
+      "name_en": "喵喵叫",
+      "image_prompt_zh": "猫咪端正坐在地上，小脑袋微微仰起，眼睛看着上方，嘴巴微闭。",
+      "video_prompt_zh": "猫咪微微仰脸，小嘴巴一张一合地发出喵喵叫声，神态娇憨，耳朵跟着声音轻轻抖动。",
+      "image_prompt_en": "猫咪端正坐在地上，小脑袋微微仰起，眼睛看着上方，嘴巴微闭。",
+      "video_prompt_en": "猫咪微微仰脸，小嘴巴一张一合地发出喵喵叫声，神态娇憨，耳朵跟着声音轻轻抖动。"
+    },
+    {
+      "id": "cat_gift_toy",
+      "species": "cat",
+      "name_zh": "送玩具",
+      "name_en": "送玩具",
+      "image_prompt_zh": "猫咪侧面或半侧面站立，嘴里横向叼着一个插着长羽毛的直径极小的小彩球。",
+      "video_prompt_zh": "猫咪叼着小彩球朝镜头走来，在画面中央停下并松口将球放在地上，随后端正坐下，抬头期待地看着镜头。",
+      "image_prompt_en": "猫咪侧面或半侧面站立，嘴里横向叼着一个插着长羽毛的直径极小的小彩球。",
+      "video_prompt_en": "猫咪叼着小彩球朝镜头走来，在画面中央停下并松口将球放在地上，随后端正坐下，抬头期待地看着镜头。"
+    },
+    {
+      "id": "cat_angry_back",
+      "species": "cat",
+      "name_zh": "赌气背对",
+      "name_en": "赌气背对",
+      "image_prompt_zh": "猫咪完全背对镜头坐着（背面视角），只能看到圆滚滚的背部和后脑勺，尾巴盘绕在身后。",
+      "video_prompt_zh": "猫咪保持背对姿势完全不动，只有长长的尾巴平铺在身后的地面上，慢节奏地、一下一下用力左右拍打扫动。",
+      "image_prompt_en": "猫咪完全背对镜头坐着（背面视角），只能看到圆滚滚的背部和后脑勺，尾巴盘绕在身后。",
+      "video_prompt_en": "猫咪保持背对姿势完全不动，只有长长的尾巴平铺在身后的地面上，慢节奏地、一下一下用力左右拍打扫动。"
+    },
+    {
+      "id": "cat_sleep",
+      "species": "cat",
+      "name_zh": "摆烂大睡",
+      "name_en": "摆烂大睡",
+      "image_prompt_zh": "猫咪整个身躯完全侧躺在地上，身体蜷缩成球状，双眼紧闭。",
+      "video_prompt_zh": "猫咪侧卧沉睡，肚子随着平缓的呼吸起伏，尾巴软软地摊开，四肢放松一动不动。",
+      "image_prompt_en": "猫咪整个身躯完全侧躺在地上，身体蜷缩成球状，双眼紧闭。",
+      "video_prompt_en": "猫咪侧卧沉睡，肚子随着平缓的呼吸起伏，尾巴软软地摊开，四肢放松一动不动。"
+    },
+    {
+      "id": "cat_wall_climb",
+      "species": "cat",
+      "name_zh": "侧边爬墙",
+      "name_en": "侧边爬墙",
+      "image_prompt_zh": "猫咪侧贴在竖直表面上，身体呈垂直攀爬状态，前爪向上抓握，后腿蹬着下方。",
+      "video_prompt_zh": "猫咪在竖直白色表面上垂直向上爬行，前爪向上交替抓握拉起身体，后腿交替向上蹬步，尾巴微摆。",
+      "image_prompt_en": "猫咪侧贴在竖直表面上，身体呈垂直攀爬状态，前爪向上抓握，后腿蹬着下方。",
+      "video_prompt_en": "猫咪在竖直白色表面上垂直向上爬行，前爪向上交替抓握拉起身体，后腿交替向上蹬步，尾巴微摆。"
+    }
+  ]
+}

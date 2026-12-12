@@ -1,0 +1,120 @@
+{
+  "pet_type": "cat",
+  "pet_scale": 1.0,
+  "config_version": "1.0",
+  "base_actions": {
+    "Stand": {
+      "video_id": "01",
+      "frame_rate": 15,
+      "duration": 4,
+      "description": "待机呼吸眨眼"
+    },
+    "Walk": {
+      "video_id": "15_03",
+      "frame_rate": 15,
+      "duration": 2,
+      "velocity": [
+        -2,
+        0
+      ],
+      "description": "慢步走，防溜冰"
+    },
+    "Run": {
+      "video_id": "17_04",
+      "frame_rate": 30,
+      "duration": 1,
+      "velocity": [
+        -4,
+        0
+      ],
+      "description": "奔跑"
+    },
+    "Sit": {
+      "video_id": "22",
+      "frame_rate": 15,
+      "duration": 4,
+      "description": "坐下歪头"
+    },
+    "ClimbWall": {
+      "video_id": "28_03",
+      "frame_rate": 15,
+      "duration": 2,
+      "anchor": [
+        85,
+        128
+      ],
+      "description": "贴墙攀爬，爪子贴边"
+    },
+    "ClimbCeiling": {
+      "video_id": "14_03",
+      "frame_rate": 15,
+      "duration": 2,
+      "anchor": [
+        128,
+        18
+      ],
+      "description": "天花板倒挂移动"
+    },
+    "Bouncing": {
+      "video_id": "23",
+      "frame_rate": 15,
+      "duration": 2,
+      "repeat": 2,
+      "description": "落地快速打滚扑腾"
+    }
+  },
+  "dog_actions_recommendation": {
+    "Stand": {
+      "recommended_prompt": "A cute small puppy standing on the grass, wagging its tail, panting happily, 3d game style mascot, key visual, loop animation",
+      "description": "站立待机，摇尾哈气"
+    },
+    "Walk": {
+      "recommended_prompt": "A cute small puppy walking forward slowly on the floor, tail wagging, happy ears, 3d game style mascot, loop animation",
+      "description": "漫步走动，尾巴欢快摇摆"
+    },
+    "Run": {
+      "recommended_prompt": "A cute small puppy running fast, ears flapping in the wind, chasing a toy, energetic, 3d game style mascot, loop animation",
+      "description": "快跑追逐，耳朵闪动"
+    },
+    "Sleep": {
+      "recommended_prompt": "A cute small puppy curled up on a warm dog bed, sleeping peacefully, chest rising and falling, tiny bubbles from nose, loop animation",
+      "description": "趴下打盹，呼吸起伏"
+    },
+    "Sit": {
+      "recommended_prompt": "A cute small puppy sitting down, tilting its head sideways, looking up at the camera with big shiny eyes, adorable, loop animation",
+      "description": "坐下卖萌，歪头杀"
+    }
+  },
+  "custom_actions": [
+    {
+      "action_id": "dance_6dcfeed4",
+      "action_name": "云端_猫猫街舞倒立",
+      "trigger_weight": 60
+    },
+    {
+      "action_id": "sleep_1e565ed1",
+      "action_name": "云端_猫猫打哈欠",
+      "trigger_weight": 60
+    },
+    {
+      "action_id": "face_cover_a7047c38",
+      "action_name": "云端_a7047c38",
+      "trigger_weight": 60
+    },
+    {
+      "action_id": "face_cover_45777548",
+      "action_name": "云端_45777548",
+      "trigger_weight": 60
+    },
+    {
+      "action_id": "lick_paw_006fe96c",
+      "action_name": "舔爪洗脸-03",
+      "trigger_weight": 60
+    },
+    {
+      "action_id": "lick_paw_846daf1e",
+      "action_name": "舔爪洗脸-04",
+      "trigger_weight": 60
+    }
+  ]
+}

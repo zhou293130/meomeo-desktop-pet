@@ -1,0 +1,29 @@
+# Python bytecode & local runtimes
+__pycache__/
+*.pyc
+.venv/
+runtime_python/
+.pytest_cache/
+
+# Local environment configuration
+.env
+
+# SQLite databases
+saas_db.db
+saas_db.db-journal
+
+# Web caches, generated outputs and logs
+.web_cache/
+debug_js_console.txt
+*.log
+logs/
+web_demo/generated/
+.desktop_pet.pid
+
+# Release archives and local backups
+*.zip
+backups/
+.codebase-memory/
+MEO桌宠运行器/
+MeoMeo桌宠.exe
+MEO桌宠运行器.exe
